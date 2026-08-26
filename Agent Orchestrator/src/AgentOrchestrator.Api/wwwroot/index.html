@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Visual orchestration workspace for specialist agents">
+    <title>Agent Orchestrator</title>
+    <link rel="stylesheet" href="/styles.css?v=6">
+</head>
+<body>
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
+
+    <div class="app">
+        <div class="ambient-light light-one" aria-hidden="true"></div>
+        <div class="ambient-light light-two" aria-hidden="true"></div>
+        <div class="ambient-light light-three" aria-hidden="true"></div>
+        <header class="command-bar">
+            <div class="brand">
+                <span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>
+                    <strong>Orchestrator</strong>
+                    <small>Adaptive agent meta-harness</small>
+                </span>
+            </div>
+
+            <div class="workspace-title">
+                <span class="workspace-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 5h7v6H4V5Zm9 0h7v6h-7V5ZM4 13h7v6H4v-6Zm9 0h7v6h-7v-6Z"/></svg>
+                </span>
+                <div>
+                    <strong>Capability-routed adaptive swarm</strong>
+                    <small><span id="profile-count">—</span> specialists · <span id="capability-count">—</span> registered capability</small>
+                </div>
+            </div>
+
+            <div class="command-actions">
+                <span class="runtime-status"><i></i><span>Runtime ready</span></span>
+                <button class="ghost-button" id="reset-layout" type="button">Reset layout</button>
+                <button class="run-button" id="run-workflow" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg>
+                    Trace runtime
+                </button>
+            </div>
+        </header>
+
+        <main id="workspace" class="workspace">
+            <aside class="tool-rail" aria-label="Canvas tools">
+                <div class="tool-group">
+                    <button class="tool active" type="button" aria-label="Select tool" aria-pressed="true">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 3 14 9-7 2-3 7L5 3Z"/></svg>
+                    </button>
+                    <button class="tool" id="fit-view" type="button" aria-label="Fit workflow to view">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3H4Zm11-5h5v5h-2V6h-3V4ZM6 15v3h3v2H4v-5h2Zm12 3v-3h2v5h-5v-2h3Z"/></svg>
+                    </button>
+                </div>
+                <div class="tool-divider"></div>
+                <div class="tool-group">
+                    <button class="tool" id="zoom-in" type="button" aria-label="Zoom in">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 6h2v5h5v2h-5v5h-2v-5H6v-2h5V6Z"/></svg>
+                    </button>
+                    <span class="zoom-value" id="zoom-value">100%</span>
+                    <button class="tool" id="zoom-out" type="button" aria-label="Zoom out">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 11h12v2H6v-2Z"/></svg>
+                    </button>
+                </div>
+            </aside>
+
+            <section class="canvas-shell" aria-label="Agent workflow canvas">
+                <div class="beam-field" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="cursor-spotlight" aria-hidden="true"></div>
+                <div class="simulation-wave" aria-hidden="true"></div>
+
+                <section class="architecture-panel" id="architecture-panel" aria-labelledby="architecture-title">
+                    <header class="architecture-header">
+                        <div>
+                            <span>System map</span>
+                            <h2 id="architecture-title">Runtime topology</h2>
+                        </div>
+                        <button id="toggle-architecture" type="button" aria-label="Collapse architecture panel" aria-expanded="true">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7.4 8 4.6 4.6L16.6 8 18 9.4l-6 6-6-6L7.4 8Z"/></svg>
+                        </button>
+                    </header>
+
+                    <div class="architecture-content">
+                        <div class="architecture-tabs" role="tablist" aria-label="Architecture views">
+                            <button class="architecture-tab active" id="overview-tab" role="tab" aria-selected="true" aria-controls="overview-panel" data-tab="overview">Overview</button>
+                            <button class="architecture-tab" id="specialists-tab" role="tab" aria-selected="false" aria-controls="specialists-panel" data-tab="specialists">Nodes</button>
+                            <button class="architecture-tab" id="workflow-tab" role="tab" aria-selected="false" aria-controls="workflow-panel" data-tab="workflow">Trace</button>
+                        </div>
+
+                        <div class="architecture-tab-panel active" id="overview-panel" role="tabpanel" aria-labelledby="overview-tab" data-panel="overview">
+                            <p class="architecture-intro">A Ruflo-inspired meta-harness with deterministic routing, adaptive coordination, evidence memory, and gated learning.</p>
+                            <div class="architecture-stats">
+                                <div><strong id="architecture-node-count">—</strong><span>Nodes</span></div>
+                                <div><strong id="architecture-skill-count">—</strong><span>Skills</span></div>
+                                <div><strong id="architecture-topology">—</strong><span>Topology</span></div>
+                            </div>
+                            <div class="architecture-principles">
+                                <span><i></i> Deterministic routing</span>
+                                <span><i></i> Adaptive specialist activation</span>
+                                <span><i></i> Evidence-backed learning</span>
+                            </div>
+                        </div>
+
+                        <div class="architecture-tab-panel" id="specialists-panel" role="tabpanel" aria-labelledby="specialists-tab" data-panel="specialists" hidden>
+                            <div class="architecture-agent-list" id="architecture-agent-list"></div>
+                        </div>
+
+                        <div class="architecture-tab-panel" id="workflow-panel" role="tabpanel" aria-labelledby="workflow-tab" data-panel="workflow" hidden>
+                            <div class="workflow-accordion">
+                                <details open>
+                                    <summary><span>01</span> Route <i></i></summary>
+                                    <p>Normalize intent and resolve capability, policy, target, deadlines, and approval context.</p>
+                                </details>
+                                <details>
+                                    <summary><span>02</span> Coordinate <i></i></summary>
+                                    <p>Build a bounded execution graph and activate only authorized specialists.</p>
+                                </details>
+                                <details>
+                                    <summary><span>03</span> Execute <i></i></summary>
+                                    <p>Invoke typed adapter capabilities through least-privileged boundaries.</p>
+                                </details>
+                                <details>
+                                    <summary><span>04</span> Remember & learn <i></i></summary>
+                                    <p>Persist evidence and promote routing or skill changes only through evaluation gates.</p>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="activity-panel" id="activity-panel" aria-labelledby="activity-title">
+                    <header class="activity-header">
+                        <div>
+                            <span>Observable contract traffic</span>
+                            <h2 id="activity-title">Live agent activity</h2>
+                        </div>
+                        <div class="activity-header-actions">
+                            <span class="stream-state" id="stream-state"><i></i> Idle</span>
+                            <button id="clear-events" type="button">Clear</button>
+                            <button id="toggle-activity" type="button" aria-expanded="true" aria-label="Collapse live activity">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7.4 8 4.6 4.6L16.6 8 18 9.4l-6 6-6-6L7.4 8Z"/></svg>
+                            </button>
+                        </div>
+                    </header>
+
+                    <div class="activity-content">
+                        <form class="execution-target" id="execution-target">
+                            <label>
+                                <span>Organization</span>
+                                <input id="target-organization" name="organization" placeholder="contoso" autocomplete="organization" required>
+                            </label>
+                            <label>
+                                <span>Project</span>
+                                <input id="target-project" name="project" placeholder="AgentPlatform" required>
+                            </label>
+                            <label>
+                                <span>Authentication</span>
+                                <select id="target-authentication" name="authentication">
+                                    <option value="ManagedIdentity">Managed identity</option>
+                                    <option value="WorkloadIdentity">Workload identity</option>
+                                    <option value="PersonalAccessToken">Injected PAT</option>
+                                </select>
+                            </label>
+                            <button class="execute-button" id="start-execution" type="submit">
+                                Start live execution
+                            </button>
+                        </form>
+
+                        <div class="activity-workspace">
+                            <div class="event-timeline">
+                                <div class="event-timeline-heading">
+                                    <span>Contract timeline</span>
+                                    <strong id="event-count">0 events</strong>
+                                </div>
+                                <ol id="event-list">
+                                    <li class="event-empty">Run a capability to watch real routing and execution events.</li>
+                                </ol>
+                            </div>
+                            <aside class="event-inspector" aria-label="Selected event payload">
+                                <div>
+                                    <span>Selected event</span>
+                                    <strong id="event-title">No event selected</strong>
+                                </div>
+                                <p id="event-summary">Event metadata and evidence references will appear here.</p>
+                                <pre id="event-payload">{}</pre>
+                            </aside>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="canvas" id="canvas">
+                    <div class="canvas-transform" id="canvas-transform">
+                        <svg class="connections" id="connections" aria-hidden="true">
+                            <defs>
+                                <filter id="connection-glow" x="-30%" y="-30%" width="160%" height="160%">
+                                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                            </defs>
+                            <g id="connection-lines"></g>
+                        </svg>
+                        <div id="node-layer"></div>
+
+                        <div class="flow-label label-input">
+                            <span>Ingress</span>
+                            <strong>Versioned intent</strong>
+                        </div>
+                        <div class="flow-label label-output">
+                            <span>Feedback</span>
+                            <strong>Gated learning loop</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="canvas-hint">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 11V7a2 2 0 1 1 4 0v2-4a2 2 0 1 1 4 0v4-2a2 2 0 1 1 4 0v7c0 4.42-3.58 8-8 8h-1.5c-2.22 0-4.3-.9-5.82-2.48L1 16.73a2.1 2.1 0 0 1 3-2.94L7 16.5V11Z"/></svg>
+                    Drag agents to reorganize the workflow
+                </div>
+
+                <div class="motion-legend" aria-hidden="true">
+                    <span><i></i> Contract flow</span>
+                    <span><i></i> Active specialist</span>
+                </div>
+
+                <div class="minimap" aria-hidden="true">
+                    <div class="minimap-viewport"></div>
+                    <i class="mini-node n1"></i><i class="mini-node n2"></i><i class="mini-node n3"></i><i class="mini-node n4"></i>
+                </div>
+            </section>
+
+            <aside class="inspector" id="inspector" aria-label="Agent inspector">
+                <header class="inspector-header">
+                    <div>
+                        <span class="panel-kicker">Selected runtime node</span>
+                        <h1 id="agent-name">Loading catalog</h1>
+                    </div>
+                    <span class="health-pill"><i></i> Healthy</span>
+                </header>
+
+                <div class="lanyard-stage" id="lanyard-stage" aria-label="Interactive specialist identity badge">
+                    <div class="lanyard-anchor" aria-hidden="true"><i></i></div>
+                    <svg class="lanyard-cord" id="lanyard-cord" viewBox="0 0 410 260" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="cord-gradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#5c636d"/>
+                                <stop offset=".55" stop-color="#2f343b"/>
+                                <stop offset="1" stop-color="#14171b"/>
+                            </linearGradient>
+                        </defs>
+                        <path id="lanyard-cord-path" d="M205 0 C205 55 205 75 205 120"/>
+                    </svg>
+                    <div class="lanyard-badge" id="lanyard-badge" tabindex="0" role="button" aria-label="Drag selected specialist badge">
+                        <div class="lanyard-clip" aria-hidden="true"><span></span></div>
+                        <div class="lanyard-card">
+                            <div class="lanyard-card-top">
+                                <span class="lanyard-avatar" id="summary-avatar">P</span>
+                                <span class="lanyard-status"><i></i> Active</span>
+                            </div>
+                            <div class="lanyard-wordmark">
+                                <span class="mini-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+                                Adaptive Orchestrator
+                            </div>
+                            <div class="lanyard-identity">
+                                <strong id="badge-name">Orchestrator planner</strong>
+                                <span id="agent-role">Planning specialist</span>
+                            </div>
+                            <div class="lanyard-code">
+                                <span id="badge-phase">PLAN</span>
+                                <span id="badge-version">V1.0.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="lanyard-hint">Drag the badge</span>
+                </div>
+
+                <div class="agent-summary">
+                    <p id="agent-description">Loading agent profile...</p>
+                </div>
+
+                <div class="agent-metadata">
+                    <div><span>Profile</span><strong id="agent-profile">—</strong></div>
+                    <div><span>Data ceiling</span><strong id="agent-data">—</strong></div>
+                    <div><span>Skill</span><strong id="agent-skill">—</strong></div>
+                </div>
+
+                <div class="inspector-section">
+                    <div class="inspector-section-heading">
+                        <span>Operating boundaries</span>
+                        <span>Enforced</span>
+                    </div>
+                    <ul class="boundary-list" id="agent-boundaries"></ul>
+                </div>
+
+                <div class="inspector-section">
+                    <div class="inspector-section-heading">
+                        <span>Allowed capabilities</span>
+                        <span id="capability-total">0</span>
+                    </div>
+                    <div class="capability-list" id="agent-capabilities"></div>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="status-bar">
+            <span><i class="status-dot"></i> API connected</span>
+            <span>Contract v1.0 · architecture v2.0</span>
+            <span class="status-spacer"></span>
+            <span id="canvas-status">Select an agent to inspect</span>
+        </footer>
+    </div>
+
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+    <script src="/app.js?v=7" defer></script>
+</body>
+</html>

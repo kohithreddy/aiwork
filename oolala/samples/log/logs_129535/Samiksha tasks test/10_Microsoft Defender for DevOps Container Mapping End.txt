@@ -1,0 +1,17 @@
+2026-07-31T09:41:28.4653192Z ##[section]Starting: Microsoft Defender for DevOps Container Mapping End
+2026-07-31T09:41:28.4659625Z ==============================================================================
+2026-07-31T09:41:28.4659733Z Task         : Microsoft Security DevOps
+2026-07-31T09:41:28.4659807Z Description  : Run the Microsoft Security DevOps CLI for static analysis.
+2026-07-31T09:41:28.4659893Z Version      : 1.18.2
+2026-07-31T09:41:28.4659958Z Author       : Microsoft Corporation
+2026-07-31T09:41:28.4660024Z Help         : Runs the [Microsoft Security DevOps CLI](https://aka.ms/msdo-nuget) for security analysis. Effective September 20th 2023, the Secret Scanning option (CredScan) within Microsoft Security DevOps (MSDO) Extension for Azure DevOps is deprecated. MSDO Secret Scanning is replaced by the [Configure GitHub Advanced Security for Azure DevOps features](https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features#set-up-secret-scanning) offering.
+2026-07-31T09:41:28.4660349Z ==============================================================================
+2026-07-31T09:41:28.5176529Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-07-31T09:41:28.6854766Z ##[group]This task was injected as part of Microsoft Defender for DevOps enablement- https://go.microsoft.com/fwlink/?linkid=2231419
+2026-07-31T09:41:28.6855508Z ##[section]:::::
+2026-07-31T09:41:30.4856012Z Error in Container Mapping: Error: Unable to fetch Docker events: [command]C:\Windows\system32\docker.exe events --since 2026-07-31T09:41:19.112Z --until 2026-07-31T09:41:28.738Z --filter event=push --filter type=image --format ID={{.ID}}
+2026-07-31T09:41:30.4856734Z Error parsing format: template: :1:5: executing "" at <.ID>: can't evaluate field ID in type *events.Message
+2026-07-31T09:41:30.4857159Z 
+2026-07-31T09:41:30.4857556Z Error executing command with EC=-1: Error: The process 'C:\Windows\system32\docker.exe' failed with exit code 64
+2026-07-31T09:41:30.4858309Z ##[endgroup]
+2026-07-31T09:41:30.6488557Z ##[section]Finishing: Microsoft Defender for DevOps Container Mapping End

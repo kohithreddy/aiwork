@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "namePrefix": {
+      "value": "adovoice"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "administratorObjectId": {
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    "tags": {
+      "value": {
+        "owner": "replace-me",
+        "dataClassification": "replace-me"
+      }
+    }
+  }
+}
+

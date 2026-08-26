@@ -1,0 +1,188 @@
+:root {
+  --cyan: #48e9ff;
+  --blue: #3478ff;
+  --violet: #8b45ff;
+  --pink: #ff4ca8;
+  --ink: #e7f5ff;
+  --muted: #87a4bd;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--ink);
+  background: #020611;
+  font-family: "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
+}
+
+button, a { font: inherit; }
+
+.lost-space {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 74% 48%, rgba(76, 36, 190, .3), transparent 25%),
+    radial-gradient(circle at 18% 17%, rgba(0, 172, 255, .12), transparent 28%),
+    linear-gradient(145deg, #061124, #020510 58%, #09031a);
+}
+
+.star-field,
+.star-field::before,
+.star-field::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image:
+    radial-gradient(circle, rgba(94, 226, 255, .8) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(168, 102, 255, .65) 0 1px, transparent 1.5px);
+  background-position: 0 0, 37px 29px;
+  background-size: 83px 83px, 121px 121px;
+  opacity: .22;
+  animation: stars-drift 32s linear infinite;
+}
+
+.star-field::before { transform: scale(1.4) rotate(17deg); animation-duration: 48s; }
+.star-field::after { transform: scale(.7) rotate(-11deg); animation-duration: 24s; }
+
+.lost-header {
+  position: relative;
+  z-index: 10;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(22px, 4vw, 68px);
+  border-bottom: 1px solid rgba(74, 178, 255, .16);
+  background: rgba(3, 10, 27, .54);
+  backdrop-filter: blur(16px);
+}
+
+.lost-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #e8f5ff;
+  text-decoration: none;
+  letter-spacing: .04em;
+}
+
+.lost-logo,
+.broken-logo {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(145deg, #5bdcff, #2458ff 58%, #7c35ef);
+  clip-path: polygon(0 25%, 57% 0, 100% 22%, 100% 75%, 45% 100%, 0 74%);
+  transform: rotate(-30deg) skewX(-8deg);
+}
+
+.lost-logo { width: 30px; height: 27px; filter: drop-shadow(0 0 8px rgba(59,152,255,.6)); }
+.lost-logo::after,
+.broken-logo::after { position: absolute; inset: 25% 21%; content: ""; background: #dff8ff; clip-path: polygon(0 0,100% 9%,89% 100%,5% 87%); }
+
+.signal-state { display: inline-flex; align-items: center; gap: 9px; color: #8fa9bf; font-size: 11px; font-weight: 700; }
+.signal-state i { width: 9px; height: 9px; border-radius: 50%; background: #ffb03b; box-shadow: 0 0 0 4px rgba(255,176,59,.1), 0 0 12px #ff9d2e; animation: status-beat 1.2s ease-in-out infinite; }
+
+.lost-content {
+  position: relative;
+  z-index: 2;
+  width: min(1500px, 100%);
+  min-height: calc(100vh - 72px);
+  display: grid;
+  grid-template-columns: minmax(420px, .85fr) minmax(600px, 1.15fr);
+  align-items: center;
+  gap: 20px;
+  margin: auto;
+  padding: 45px clamp(28px, 6vw, 90px);
+}
+
+.error-copy { position: relative; z-index: 5; max-width: 590px; }
+.error-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; color: #6fdcf3; font: 700 10px/1.4 Consolas, monospace; letter-spacing: .2em; text-transform: uppercase; }
+.error-kicker span { width: 28px; height: 1px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+.error-code { display: flex; gap: 7px; margin-left: -6px; font-size: clamp(92px, 10vw, 150px); font-weight: 900; line-height: .84; letter-spacing: -.1em; }
+.error-code span { color: transparent; -webkit-text-stroke: 2px #4ce6ff; text-shadow: 4px 4px 0 rgba(96,53,255,.6), -4px -2px 0 rgba(255,59,167,.25), 0 0 25px rgba(63,203,255,.38); animation: digit-glitch 3.4s steps(1) infinite; }
+.error-code span:nth-child(2) { -webkit-text-stroke-color: #9664ff; animation-delay: -.8s; }
+.error-code span:nth-child(3) { animation-delay: -1.7s; }
+
+h1 { margin: 25px 0 16px; font-size: clamp(38px, 4vw, 63px); line-height: 1.02; letter-spacing: -.04em; }
+.error-copy > p:not(.error-kicker) { max-width: 550px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+
+.recovery-status { min-height: 42px; display: flex; align-items: center; margin: 24px 0 15px; padding: 10px 13px; border: 1px solid rgba(77,168,224,.22); border-radius: 10px; color: #91b7cf; background: rgba(9,28,52,.58); font-size: 12px; }
+.recovery-status.success { color: #7effbe; border-color: rgba(62,225,145,.4); }
+.recovery-status.error { color: #ff9aaf; border-color: rgba(255,79,123,.36); }
+
+.recovery-actions { display: flex; align-items: center; gap: 18px; }
+.recovery-actions button { min-height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 23px; border: 1px solid #3ec4ff; border-radius: 11px; color: white; background: linear-gradient(135deg, #156bdc, #6340dd); box-shadow: 0 0 22px rgba(50,131,255,.35), inset 0 1px rgba(255,255,255,.3); font-weight: 800; cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease; }
+.recovery-actions button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 32px rgba(62,178,255,.52); }
+.recovery-actions button:focus-visible, .recovery-actions a:focus-visible { outline: 3px solid rgba(84,224,255,.4); outline-offset: 3px; }
+.recovery-actions button:disabled { cursor: wait; opacity: .7; }
+.recovery-actions a { color: #a8c7dc; font-size: 13px; font-weight: 700; text-underline-offset: 4px; }
+
+.retry-icon { width: 17px; height: 17px; border: 2px solid white; border-left-color: transparent; border-radius: 50%; }
+.retry-icon::after { display: block; width: 6px; height: 6px; margin: -2px 0 0 -2px; content: ""; border-top: 2px solid white; border-left: 2px solid white; transform: rotate(-25deg); }
+button.is-checking .retry-icon { animation: retry-spin .7s linear infinite; }
+
+.void-scene { position: relative; width: min(700px, 48vw); aspect-ratio: 1; justify-self: center; }
+.portal { position: absolute; top: 50%; left: 50%; border-radius: 50%; transform: translate(-50%,-50%) rotateX(64deg); }
+.portal-outer { width: 94%; height: 94%; border: 3px dashed rgba(75,207,255,.35); box-shadow: 0 0 45px rgba(68,80,255,.2); animation: portal-spin 18s linear infinite; }
+.portal-mid { width: 70%; height: 70%; border: 12px solid rgba(98,53,231,.38); border-top-color: #43dfff; border-bottom-color: #ff42ae; box-shadow: 0 0 38px #6841e5, inset 0 0 35px #2b95ff; animation: portal-spin 8s linear infinite reverse; }
+.portal-inner { width: 44%; height: 44%; background: radial-gradient(circle, #02040e 0 28%, #28115f 36%, #1e8bda 48%, #8537ef 58%, transparent 64%); box-shadow: 0 0 45px #4b49f5; animation: portal-pulse 2.6s ease-in-out infinite; }
+
+.lost-core { position: absolute; z-index: 5; top: 50%; left: 50%; width: 190px; height: 190px; display: grid; place-items: center; border: 1px solid rgba(100,221,255,.38); border-radius: 42%; background: linear-gradient(145deg, rgba(22,54,111,.9), rgba(24,8,61,.92)); box-shadow: inset 0 0 38px rgba(66,210,255,.24), 0 0 45px rgba(112,57,255,.55); transform: translate(-50%,-58%) rotate(8deg); animation: core-tumble 5s ease-in-out infinite; }
+.broken-logo { width: 105px; height: 94px; filter: drop-shadow(0 0 13px #3caeff); }
+.lost-core b { position: absolute; right: 18px; bottom: 12px; width: 45px; height: 45px; display: grid; place-items: center; border: 2px solid #ff73bd; border-radius: 50%; color: #fff; background: #651b77; box-shadow: 0 0 14px #ff4baa; font-size: 25px; }
+
+.orbiting-shard { position: absolute; z-index: 6; padding: 8px 11px; border: 1px solid rgba(85,217,255,.55); border-radius: 6px; color: #8feaff; background: rgba(7,31,64,.88); box-shadow: 0 0 13px rgba(47,183,255,.25); font: 700 9px Consolas, monospace; letter-spacing: .12em; animation: shard-float 4s ease-in-out infinite; }
+.shard-one { top: 12%; left: 25%; transform: rotate(-13deg); }
+.shard-two { top: 25%; right: 4%; transform: rotate(9deg); animation-delay: -1s; }
+.shard-three { right: 16%; bottom: 15%; transform: rotate(-8deg); animation-delay: -2s; }
+.shard-four { bottom: 20%; left: 4%; transform: rotate(12deg); animation-delay: -3s; }
+
+.comet { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: white; box-shadow: 0 0 9px var(--cyan), -30px 10px 0 -2px rgba(67,212,255,.38), -58px 20px 0 -3px rgba(67,212,255,.18); animation: comet-fly 5s linear infinite; }
+.comet-one { top: 18%; left: 12%; }
+.comet-two { top: 66%; right: 2%; animation-delay: -1.7s; }
+.comet-three { bottom: 3%; left: 37%; animation-delay: -3.3s; }
+
+@keyframes stars-drift { to { background-position: 83px 83px, -84px 150px; } }
+@keyframes status-beat { 50% { opacity: .45; transform: scale(.75); } }
+@keyframes digit-glitch { 0%,91%,100% { transform: translate(0); } 92% { transform: translate(5px,-2px) skewX(8deg); } 94% { transform: translate(-4px,2px); } 96% { transform: translate(2px); } }
+@keyframes portal-spin { to { transform: translate(-50%,-50%) rotateX(64deg) rotateZ(360deg); } }
+@keyframes portal-pulse { 50% { opacity: .68; filter: brightness(1.5); transform: translate(-50%,-50%) rotateX(64deg) scale(1.12); } }
+@keyframes core-tumble { 50% { transform: translate(-50%,-63%) rotate(-6deg); } }
+@keyframes shard-float { 50% { translate: 0 -12px; filter: brightness(1.4); } }
+@keyframes comet-fly { 50% { translate: 26px -18px; opacity: .35; } }
+@keyframes retry-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .lost-content { grid-template-columns: 1fr; padding-top: 60px; }
+  .void-scene { width: min(680px, 90vw); grid-row: 1; }
+  .error-copy { margin: -90px auto 30px; text-align: center; }
+  .error-kicker, .recovery-actions { justify-content: center; }
+  .recovery-status { justify-content: center; }
+  .error-copy > p:not(.error-kicker) { margin-inline: auto; }
+}
+
+@media (max-width: 540px) {
+  .signal-state { display: none; }
+  .lost-header { min-height: 64px; padding-inline: 18px; }
+  .lost-content { padding: 28px 18px; }
+  .void-scene { width: 116vw; margin-left: -8vw; }
+  .lost-core { transform: translate(-50%,-58%) rotate(8deg) scale(.78); }
+  .error-copy { margin-top: -70px; }
+  .error-code { justify-content: center; }
+  .recovery-actions { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+@media (forced-colors: active) {
+  .recovery-status, .recovery-actions button, .lost-core, .orbiting-shard { border: 1px solid CanvasText; box-shadow: none; }
+}

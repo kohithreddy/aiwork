@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AgentOrchestrator.Adapters.AzureDevOps/AgentOrchestrator.Adapters.AzureDevOps.csproj" />
+    <Project Path="src/AgentOrchestrator.Api/AgentOrchestrator.Api.csproj" />
+    <Project Path="src/AgentOrchestrator.Contracts/AgentOrchestrator.Contracts.csproj" />
+    <Project Path="src/AgentOrchestrator.Core/AgentOrchestrator.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgentOrchestrator.Tests/AgentOrchestrator.Tests.csproj" />
+  </Folder>
+</Solution>

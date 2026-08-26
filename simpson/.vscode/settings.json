@@ -1,0 +1,20 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^cd /d f:\\\\agency\\\\simpson && npm create vite@latest \\. -- --template react-ts$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^cd /d f:\\\\agency\\\\simpson && npm create vite@latest \\. -- --template react-ts --force$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^for /f \"tokens=5\" %a in \\('netstat -ano \\^\\| findstr :3001'\\) do taskkill /PID %a /F$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^where az && az\\.cmd boards work-item create --organization https://dev\\.azure\\.com/KohithFS --project agenticcsip --type Epic --title \"Secure and Fluent Agent Diagnostic Experience\" --area \"agenticcsip\\\\anime\" --iteration \"agenticcsip\\\\anime\" --description \"Deliver a secure maintainable diagnostic chat experience aligned with Microsoft Fluent design principles, bounded attachment processing, accessible feedback, regression coverage, and automated pull request validation\\.\" --fields \"Microsoft\\.VSTS\\.Common\\.AcceptanceCriteria=Client and server validation stays synchronized; keyboard reduced-motion and forced-color experiences remain usable; every pull request runs deterministic regression checks\\.\" --query \"\\{id:id,url:url,title:fields\\.'System\\.Title'\\}\" --output json$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

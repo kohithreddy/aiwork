@@ -1,0 +1,74 @@
+scanner:
+  allowed_extensions: [".log", ".txt", ".json", ".xml", ".yaml", ".yml", ".csv"]
+  max_files: 500
+  max_file_size_bytes: 5242880
+  excluded_folders:
+    [".git", ".venv", "venv", "node_modules", "__pycache__", "bin", "obj", "artifacts"]
+  follow_symlinks: false
+
+privacy:
+  never_upload: true
+  redact_model_prompts: true
+  redact_outputs: true
+  mark_all_scanned_files_sensitive: true
+
+ollama:
+  enabled: false
+  base_url: "http://127.0.0.1:11434"
+  preferred_models: ["qwen3:8b", "llama3.1:8b", "gemma3", "mistral-small"]
+  request_timeout_seconds: 90
+  allow_remote_endpoint: false
+
+whisper:
+  executable: "tools\\whisper.cpp\\build\\bin\\Release\\whisper-cli.exe"
+  model_path: "tools\\whisper.cpp\\models\\ggml-base.en.bin"
+  language: "en"
+  sample_rate: 16000
+  silence_timeout_seconds: 2.0
+  max_recording_seconds: 45
+  noise_suppression: true
+  noise_gate_threshold: 0.015
+  continuous_listening: true
+  wake_phrase: "Hey ADO"
+  require_wake_phrase: false
+
+portal_launch:
+  wake_phrase: "Wake up ADO"
+  activate_on_sound: true
+  sound_active_threshold: 0.03
+  clap_enabled: true
+  clap_peak_threshold: 0.65
+  clap_active_threshold: 0.25
+  clap_max_active_seconds: 0.25
+  silence_timeout_seconds: 0.8
+  max_recording_seconds: 8
+
+tts:
+  enabled: true
+  provider: "piper"
+  rate: -1
+  synthesis_timeout_seconds: 60
+  playback_timeout_seconds: 120
+  voice_gender: "female"
+  voice_name: "en_US-lessac-medium"
+  openai_model: "gpt-4o-mini-tts"
+  openai_instructions: >-
+    Speak calmly, encouragingly, and articulately. Use a slow, deliberate pace
+    with natural pauses. Sound patient, precise, supportive, and quietly
+    authoritative, like an expert investigation copilot briefing an engineer.
+  openai_key_env: "OPENAI_API_KEY"
+  piper_executable: ".venv\\Scripts\\piper.exe"
+  piper_model: "models\\piper\\en_US-lessac-medium.onnx"
+  azure_speech_enabled: false
+  azure_region_env: "AZURE_SPEECH_REGION"
+  azure_key_env: "AZURE_SPEECH_KEY"
+
+mcp:
+  enabled: true
+  require_approval: true
+  services:
+    azure_devops: { enabled: true }
+    bluebird: { enabled: true }
+    kusto: { enabled: true }
+    icm: { enabled: true }
+    microsoft_learn: { enabled: true }

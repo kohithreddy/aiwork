@@ -1,0 +1,13 @@
+2026-07-31T09:41:18.8712174Z ##[section]Starting: Microsoft Defender for DevOps Container Mapping Start
+2026-07-31T09:41:18.8718589Z ==============================================================================
+2026-07-31T09:41:18.8718690Z Task         : Microsoft Security DevOps
+2026-07-31T09:41:18.8718763Z Description  : Run the Microsoft Security DevOps CLI for static analysis.
+2026-07-31T09:41:18.8718846Z Version      : 1.18.2
+2026-07-31T09:41:18.8718908Z Author       : Microsoft Corporation
+2026-07-31T09:41:18.8718973Z Help         : Runs the [Microsoft Security DevOps CLI](https://aka.ms/msdo-nuget) for security analysis. Effective September 20th 2023, the Secret Scanning option (CredScan) within Microsoft Security DevOps (MSDO) Extension for Azure DevOps is deprecated. MSDO Secret Scanning is replaced by the [Configure GitHub Advanced Security for Azure DevOps features](https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features#set-up-secret-scanning) offering.
+2026-07-31T09:41:18.8719293Z ==============================================================================
+2026-07-31T09:41:18.9185439Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-07-31T09:41:19.1124758Z ##[group]This task was injected as part of Microsoft Defender for DevOps enablement- https://go.microsoft.com/fwlink/?linkid=2231419
+2026-07-31T09:41:19.1125608Z ##[section]:::::
+2026-07-31T09:41:19.1137420Z ##[endgroup]
+2026-07-31T09:41:19.1242566Z ##[section]Finishing: Microsoft Defender for DevOps Container Mapping Start

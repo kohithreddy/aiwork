@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADO Agent Platform</title>
+    <link rel="stylesheet" href="node_modules/azure-devops-ui/Components/Icon/FabricIcons.css" />
+    <link rel="stylesheet" href="node_modules/azure-devops-ui/Components/Icon/FluentIcons.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="fluent-icons-enabled">
+    <section id="authGate" class="auth-gate platform-login" aria-labelledby="authTitle">
+      <header class="login-header">
+        <a class="login-brand" href="#" aria-label="ADO Agent Platform home">
+          <span class="platform-logo" aria-hidden="true"><i></i></span>
+          <strong>ADO Agent Platform</strong>
+        </a>
+        <span class="secure-access"><i></i> Secure agent workspace</span>
+      </header>
+
+      <div class="login-hero">
+        <div class="login-copy">
+          <p class="login-kicker"><span></span> Azure DevOps intelligence</p>
+          <h1 id="authTitle"><strong>ADO</strong><em>Agent Platform.</em></h1>
+          <p class="login-description">One intelligent workspace for investigation, documentation, coordination, and consolidated case outcomes.</p>
+
+          <div id="authMessage" class="auth-message" role="status">Checking your existing session...</div>
+
+          <button id="authButton" class="auth-button platform-login-button" type="button">
+            <span class="login-button-icon" aria-hidden="true"></span>
+            <span>Login</span>
+          </button>
+          <p class="auth-footnote">Sign in securely to continue.</p>
+        </div>
+
+        <div class="platform-orbit" aria-label="Connected Azure DevOps specialist services">
+          <span class="orbit-line orbit-one" aria-hidden="true"></span>
+          <span class="orbit-line orbit-two" aria-hidden="true"></span>
+          <span class="orbit-line orbit-three" aria-hidden="true"></span>
+          <span class="orbit-particle particle-one" aria-hidden="true"></span>
+          <span class="orbit-particle particle-two" aria-hidden="true"></span>
+          <span class="orbit-particle particle-three" aria-hidden="true"></span>
+
+          <div class="orbit-core" aria-hidden="true">
+            <span class="core-logo"><i class="fabric-icon ms-Icon--VSTSLogo"></i></span>
+            <span class="core-platform"></span>
+          </div>
+
+          <div class="service-node boards-node"><span class="service-icon boards-icon"><i class="fabric-icon ms-Icon--BacklogBoard" aria-hidden="true"></i></span><strong>Boards</strong></div>
+          <div class="service-node repos-node"><span class="service-icon repos-icon"><i class="fabric-icon ms-Icon--BranchFork2" aria-hidden="true"></i></span><strong>Repos</strong></div>
+          <div class="service-node pipelines-node"><span class="service-icon pipelines-icon"><i class="fabric-icon ms-Icon--Rocket" aria-hidden="true"></i></span><strong>Pipelines</strong></div>
+          <div class="service-node testplans-node"><span class="service-icon testplans-icon"><i class="fabric-icon ms-Icon--TestPlan" aria-hidden="true"></i></span><strong>Test Plans</strong></div>
+          <div class="service-node artifacts-node"><span class="service-icon artifacts-icon"><i class="fabric-icon ms-Icon--Package" aria-hidden="true"></i></span><strong>Artifacts</strong></div>
+          <div class="service-node insights-node"><span class="service-icon insights-icon"><i class="fabric-icon ms-Icon--AnalyticsView" aria-hidden="true"></i></span><strong>Insights</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell">
+      <header class="office-header">
+        <div class="brand-block">
+          <div id="brandMark" class="brand-mark" aria-label="ADO">
+            <span>A</span><span>D</span><span>O</span>
+          </div>
+          <div>
+            <h1>ADO Agent Platform</h1>
+          </div>
+        </div>
+
+        <div class="animated-mission-status" aria-live="polite">
+          <strong id="missionStatusText">System ready</strong>
+        </div>
+
+        <div class="view-mode-tabs" role="tablist" aria-label="View">
+          <button id="officeModeTab" class="view-mode-tab active" type="button" role="tab" aria-selected="true" data-view-mode="office">
+            <span class="mode-icon office-mode-icon" aria-hidden="true"></span>
+            Office
+          </button>
+          <button id="animatedModeTab" class="view-mode-tab" type="button" role="tab" aria-selected="false" data-view-mode="animated">
+            <span class="mode-icon animated-mode-icon" aria-hidden="true"></span>
+            Animated
+          </button>
+        </div>
+
+        <div class="office-summary" aria-label="Office status">
+          <span id="accessSummary"><i class="summary-dot online"></i>Checking access on first case</span>
+          <span><i class="summary-dot private"></i>Private session</span>
+          <time id="localOfficeTime" class="local-office-time" aria-label="Local browser time">
+            <span class="local-time-label">LOCAL</span>
+            <span class="local-time-value">
+              <b data-local-hour>--</b><i>:</i><b data-local-minute>--</b><i>:</i><b class="local-clock-second" data-local-second>--</b>
+            </span>
+            <span class="local-time-zone" data-local-zone>LOCAL</span>
+          </time>
+          <button id="logoutButton" class="logout-button" type="button" aria-label="Log out and end this private session">
+            <span class="logout-icon" aria-hidden="true"></span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="office-layout">
+        <section class="office-map-panel" aria-labelledby="office-map-title">
+          <div class="section-heading">
+            <div class="office-title-row">
+              <h2 id="office-map-title">Agent Office</h2>
+            </div>
+            <span class="floor-badge">4 / 4 ACTIVE</span>
+          </div>
+
+          <div class="office-floor">
+            <div id="deliveryLayer" class="delivery-layer" aria-hidden="true"></div>
+            <svg class="walkway-map" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <g class="aisle-base">
+                <path d="M 76 18 H 87 V 82 H 12" />
+                <path d="M 22 18 V 82" />
+                <path d="M 76 64 H 87" />
+                <path d="M 50 55 V 82" />
+                <path d="M 75 82 V 91" />
+                <path d="M 12 82 V 91" />
+              </g>
+              <g class="aisle-surface">
+                <path d="M 76 18 H 87 V 82 H 12" />
+                <path d="M 22 18 V 82" />
+                <path d="M 76 64 H 87" />
+                <path d="M 50 55 V 82" />
+                <path d="M 75 82 V 91" />
+                <path d="M 12 82 V 91" />
+              </g>
+              <g class="aisle-current">
+                <path d="M 76 18 H 87 V 82 H 12" />
+                <path d="M 22 18 V 82" />
+                <path d="M 76 64 H 87" />
+                <path d="M 50 55 V 82" />
+                <path d="M 75 82 V 91" />
+                <path d="M 12 82 V 91" />
+              </g>
+            </svg>
+            <div class="wall-label reception-label">RECEPTION</div>
+            <div class="wall-label studio-label">RESEARCH STUDIO</div>
+            <div class="wall-label archive-label">ARCHIVE</div>
+
+            <div class="window-strip window-one" aria-hidden="true"></div>
+            <div class="window-strip window-two" aria-hidden="true"></div>
+            <div class="filing-cabinet cabinet-one" aria-hidden="true"></div>
+            <div class="filing-cabinet cabinet-two" aria-hidden="true"></div>
+            <div class="office-plant plant-one" aria-hidden="true"></div>
+            <div class="office-plant plant-two" aria-hidden="true"></div>
+
+            <article class="agent-card lead-desk active" data-agent="ado-css-multiagentorchestrator">
+              <div class="activity-chip" aria-live="polite">Coordinating</div>
+              <div class="agent-person mascot-character supervisor-avatar" aria-label="Orchestrator character">
+                <span class="character-headphones"></span><span class="character-hair"></span><span class="character-ear ear-left"></span><span class="character-ear ear-right"></span><span class="character-face"><i class="glasses"></i><b class="character-mouth"></b></span><span class="character-body"><i class="jacket-detail"></i></span><span class="character-arm arm-left"></span><span class="character-arm arm-right"></span>
+              </div>
+              <div class="desk-drawer" aria-hidden="true"><span class="drawer-paper"></span></div>
+              <div class="desk">
+                <span class="monitor"><i></i><i></i><i></i></span>
+                <span class="keyboard"></span>
+                <span class="coffee"></span>
+                <span class="work-document"><i></i></span>
+              </div>
+              <div class="agent-nameplate">
+                <span class="status-dot online"></span>
+                <div>
+                  <strong>Orchestrator</strong>
+                  <small>Team orchestrator</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="agent-card data-desk" data-agent="ado-css-kusto-agent">
+              <div class="activity-chip" aria-live="polite">Standing by</div>
+              <div class="agent-person mascot-character koagent-avatar" aria-label="ado-css-kusto-agent character">
+                <span class="character-headphones"></span><span class="character-hair"></span><span class="character-ear ear-left"></span><span class="character-ear ear-right"></span><span class="character-face"><i class="glasses"></i><b class="character-mouth"></b></span><span class="character-body"><i class="jacket-detail"></i></span><span class="character-arm arm-left"></span><span class="character-arm arm-right"></span>
+              </div>
+              <div class="desk-drawer" aria-hidden="true"><span class="drawer-paper"></span></div>
+              <div class="desk">
+                <span class="monitor"><i></i><i></i><i></i></span>
+                <span class="keyboard"></span>
+                <span class="desk-file"></span>
+                <span class="work-document"><i></i></span>
+              </div>
+              <div class="agent-nameplate">
+                <span class="status-dot online"></span>
+                <div>
+                  <strong>ado-css-kusto-agent</strong>
+                  <small>Data investigator</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="agent-card docs-desk" data-agent="ado-css-msdocs-agent">
+              <div class="activity-chip" aria-live="polite">Standing by</div>
+              <div class="agent-person mascot-character kodoc-avatar" aria-label="ado-css-msdocs-agent character">
+                <span class="character-headphones"></span><span class="character-hair"></span><span class="character-ear ear-left"></span><span class="character-ear ear-right"></span><span class="character-face"><i class="glasses"></i><b class="character-mouth"></b></span><span class="character-body"><i class="jacket-detail"></i></span><span class="character-arm arm-left"></span><span class="character-arm arm-right"></span>
+              </div>
+              <div class="desk-drawer" aria-hidden="true"><span class="drawer-paper"></span></div>
+              <div class="desk">
+                <span class="monitor"><i></i><i></i><i></i></span>
+                <span class="keyboard"></span>
+                <span class="desk-books"></span>
+                <span class="work-document"><i></i></span>
+              </div>
+              <div class="agent-nameplate">
+                <span class="status-dot online"></span>
+                <div>
+                  <strong>ado-css-msdocs-agent</strong>
+                  <small>Research librarian</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="agent-card work-desk" data-agent="ado-css-wits-agent">
+              <div class="activity-chip" aria-live="polite">Standing by</div>
+              <div class="agent-person mascot-character wits-avatar" aria-label="ado-css-wits-agent character">
+                <span class="character-headphones"></span><span class="character-hair"></span><span class="character-ear ear-left"></span><span class="character-ear ear-right"></span><span class="character-face"><i class="glasses"></i><b class="character-mouth"></b></span><span class="character-body"><i class="jacket-detail"></i></span><span class="character-arm arm-left"></span><span class="character-arm arm-right"></span>
+              </div>
+              <div class="desk-drawer" aria-hidden="true"><span class="drawer-paper"></span></div>
+              <div class="desk">
+                <span class="monitor"><i></i><i></i><i></i></span>
+                <span class="keyboard"></span>
+                <span class="desk-note"></span>
+                <span class="work-document"><i></i></span>
+              </div>
+              <div class="agent-nameplate">
+                <span class="status-dot online"></span>
+                <div>
+                  <strong>ado-css-wits-agent</strong>
+                  <small>Case coordinator</small>
+                </div>
+              </div>
+            </article>
+
+            <div class="meeting-zone" aria-label="Discussion Chamber">
+              <span class="meeting-chair chair-one"></span>
+              <span class="meeting-chair chair-two"></span>
+              <span class="meeting-chair chair-three"></span>
+              <span class="meeting-chair chair-four"></span>
+              <div class="meeting-table">
+                <span>DISCUSSION CHAMBER</span>
+                <i class="meeting-paper"></i>
+              </div>
+            </div>
+
+            <div class="food-station" aria-label="Fridge and vending area">
+              <span class="office-fridge" aria-label="Stocked fridge">
+                <i class="fridge-stock" aria-hidden="true"></i>
+              </span>
+              <span class="vending-machine" aria-label="Snack vending machine">
+                <i class="vending-stock" aria-hidden="true"></i>
+              </span>
+              <span class="waste-bin food-waste-bin" aria-label="Food waste bin"></span>
+              <span class="food-station-label">FOOD</span>
+            </div>
+
+            <div class="break-area" aria-label="Office refreshment area">
+              <div class="counter">
+                <span class="coffee-machine" aria-hidden="true"></span>
+                <span class="snack-tray" aria-hidden="true"></span>
+              </div>
+              <span class="waste-bin" aria-label="Waste bin"></span>
+              <span class="break-area-label">BREAK</span>
+            </div>
+
+            <div id="officeMailbox" class="office-mailbox" aria-label="Case delivery mailbox">
+              <span>CASE<br />DROP</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-panel" aria-label="Case Desk">
+          <div id="caseProgress" class="case-progress" aria-live="polite">
+            <div class="progress-copy">
+              <strong id="progressLabel">Ready for a new assignment</strong>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <span id="progressFill"></span>
+            </div>
+            <div class="progress-stages" aria-hidden="true">
+              <span>Intake</span>
+              <span>Dispatch</span>
+              <span>Investigate</span>
+              <span>Synthesize</span>
+              <span>Deliver</span>
+            </div>
+          </div>
+
+          <div class="result-workspace">
+            <div class="result-tabs" role="tablist" aria-label="Agent investigation results">
+              <button id="tab-ado-css-kusto-agent" class="result-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-ado-css-kusto-agent" data-result-tab="ado-css-kusto-agent">
+                <span class="tab-agent-mark koagent-mark mini-portrait" aria-hidden="true"></span>
+                <span>ado-css-kusto-agent</span>
+                <i class="tab-state"></i>
+              </button>
+              <button id="tab-ado-css-msdocs-agent" class="result-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-ado-css-msdocs-agent" data-result-tab="ado-css-msdocs-agent">
+                <span class="tab-agent-mark kodoc-mark mini-portrait" aria-hidden="true"></span>
+                <span>ado-css-msdocs-agent</span>
+                <i class="tab-state"></i>
+              </button>
+              <button id="tab-ado-css-wits-agent" class="result-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-ado-css-wits-agent" data-result-tab="ado-css-wits-agent">
+                <span class="tab-agent-mark wits-mark mini-portrait" aria-hidden="true"></span>
+                <span>ado-css-wits-agent</span>
+                <i class="tab-state"></i>
+              </button>
+              <button id="tab-final" class="result-tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-final" data-result-tab="final">
+                <span class="tab-agent-mark final-mark mini-portrait" aria-hidden="true"></span>
+                <span>Consolidated</span>
+                <i class="tab-state"></i>
+              </button>
+            </div>
+
+            <div id="panel-ado-css-kusto-agent" class="result-panel" role="tabpanel" aria-labelledby="tab-ado-css-kusto-agent" data-result-panel="ado-css-kusto-agent" hidden>
+              <div class="agent-result-content empty-result">
+                <span class="empty-result-icon mini-portrait" aria-hidden="true"></span>
+                <strong>Data investigation will appear here</strong>
+                <p>ado-css-kusto-agent will analyze supplied diagnostics and authorized internal Kusto evidence without connecting to a customer Azure DevOps organization.</p>
+              </div>
+            </div>
+            <div id="panel-ado-css-msdocs-agent" class="result-panel" role="tabpanel" aria-labelledby="tab-ado-css-msdocs-agent" data-result-panel="ado-css-msdocs-agent" hidden>
+              <div class="agent-result-content empty-result">
+                <span class="empty-result-icon mini-portrait" aria-hidden="true"></span>
+                <strong>Documentation findings will appear here</strong>
+                <p>ado-css-msdocs-agent will gather current official Microsoft guidance.</p>
+              </div>
+            </div>
+            <div id="panel-ado-css-wits-agent" class="result-panel" role="tabpanel" aria-labelledby="tab-ado-css-wits-agent" data-result-panel="ado-css-wits-agent" hidden>
+              <div class="agent-result-content empty-result">
+                <span class="empty-result-icon mini-portrait" aria-hidden="true"></span>
+                <strong>Work-item correlation will appear here</strong>
+                <p>ado-css-wits-agent will correlate only the Azure DevOps work-item evidence you explicitly supply.</p>
+              </div>
+            </div>
+            <div id="panel-final" class="result-panel active" role="tabpanel" aria-labelledby="tab-final" data-result-panel="final">
+              <div id="chatMessages" class="chat-messages" aria-live="polite">
+                <div class="message-row assistant">
+                  <div class="avatar assistant-avatar" aria-hidden="true"></div>
+                  <div class="bubble">
+                    <p>Share a customer issue. Each specialist result will arrive in its own tab, followed by a consolidated outcome here.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="chatForm" class="composer">
+            <div id="composerField" class="composer-field">
+              <label for="messageInput">
+                <span>New case brief</span>
+                <textarea id="messageInput" rows="1" placeholder="Describe the issue, paste content or a screenshot..."></textarea>
+              </label>
+              <div id="attachmentTray" class="attachment-tray" aria-label="Attached files"></div>
+              <div class="composer-tools">
+                <input id="fileInput" class="visually-hidden" type="file" accept=".log,.txt,.json,.jsonl,.csv,.tsv,.xml,.yaml,.yml,.png,.jpg,.jpeg,.webp,.zip,.evtx" multiple tabindex="-1" aria-hidden="true" />
+                <button id="attachButton" class="attach-button" type="button" aria-describedby="attachmentHint">
+                  <span class="attach-icon" aria-hidden="true"></span>
+                  Add files
+                </button>
+                <span id="attachmentHint" class="attachment-hint">Logs, JSON, XML, YAML, EVTX, ZIP or screenshots · 5 MB each</span>
+              </div>
+              <div id="attachmentStatus" class="attachment-status" role="status" aria-live="polite"></div>
+            </div>
+            <button id="sendButton" type="submit">
+              <span class="button-light" aria-hidden="true"></span>
+              <span class="button-text">Send</span>
+            </button>
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="scripts/attachment-policy.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

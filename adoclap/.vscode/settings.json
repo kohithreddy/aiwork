@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^cd /d f:\\\\agency\\\\adoclap && powershell -NoProfile -Command \"\\$assets=@\\{'azure-devops-overview\\.svg'='https://learn\\.microsoft\\.com/en-us/azure/devops/media/hubs/shared/icon-overview\\.svg\\?view=azure-devops';'azure-devops-repos\\.svg'='https://learn\\.microsoft\\.com/en-us/azure/devops/media/index/devopsiconrepos96\\.svg\\?view=azure-devops';'azure-devops-pipelines\\.svg'='https://learn\\.microsoft\\.com/en-us/azure/devops/media/index/devopsiconpipelines96\\.svg\\?view=azure-devops';'azure-devops-artifacts\\.svg'='https://learn\\.microsoft\\.com/en-us/azure/devops/media/index/devopsiconartifacts96\\.svg\\?view=azure-devops';'azure-devops-test-plans\\.svg'='https://learn\\.microsoft\\.com/en-us/azure/devops/media/index/devopsicontestplans96\\.svg\\?view=azure-devops'\\}; foreach\\(\\$a in \\$assets\\.GetEnumerator\\(\\)\\)\\{ \\$r=Invoke-WebRequest -Uri \\$a\\.Value -UseBasicParsing; \\[IO\\.File\\]::WriteAllText\\(\\('v2/static/assets/'\\+\\$a\\.Key\\),\\$r\\.Content\\); Write-Output \\(\\$a\\.Key\\+' '\\+\\$r\\.StatusCode\\+' '\\+\\$r\\.Headers\\['Content-Type'\\]\\) \\}\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

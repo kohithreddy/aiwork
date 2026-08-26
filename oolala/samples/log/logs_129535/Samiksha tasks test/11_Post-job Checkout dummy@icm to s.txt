@@ -1,0 +1,10 @@
+2026-07-31T09:41:30.6524650Z ##[section]Starting: Checkout dummy@icm to s
+2026-07-31T09:41:30.6529389Z ==============================================================================
+2026-07-31T09:41:30.6529501Z Task         : Get sources
+2026-07-31T09:41:30.6529568Z Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+2026-07-31T09:41:30.6529660Z Version      : 1.0.0
+2026-07-31T09:41:30.6529723Z Author       : Microsoft
+2026-07-31T09:41:30.6529780Z Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+2026-07-31T09:41:30.6529872Z ==============================================================================
+2026-07-31T09:41:30.9789861Z Cleaning any cached credential from repository: dummy (Git)
+2026-07-31T09:41:30.9811534Z ##[section]Finishing: Checkout dummy@icm to s

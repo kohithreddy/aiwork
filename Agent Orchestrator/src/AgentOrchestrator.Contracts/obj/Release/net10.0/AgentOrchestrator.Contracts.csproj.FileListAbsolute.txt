@@ -1,0 +1,11 @@
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\obj\Release\net10.0\AgentOrchestrator.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\obj\Release\net10.0\AgentOrchestrator.Contracts.AssemblyInfoInputs.cache
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\obj\Release\net10.0\AgentOrchestrator.Contracts.AssemblyInfo.cs
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\obj\Release\net10.0\AgentOrchestrator.Contracts.csproj.CoreCompileInputs.cache
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\bin\Release\net10.0\AgentOrchestrator.Contracts.deps.json
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\bin\Release\net10.0\AgentOrchestrator.Contracts.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\bin\Release\net10.0\AgentOrchestrator.Contracts.pdb
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\obj\Release\net10.0\AgentOrchestrator.Contracts.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\obj\Release\net10.0\refint\AgentOrchestrator.Contracts.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\obj\Release\net10.0\AgentOrchestrator.Contracts.pdb
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Contracts\obj\Release\net10.0\ref\AgentOrchestrator.Contracts.dll

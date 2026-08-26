@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ADO Voice for Azure DevOps incident intelligence and evidence analysis">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>ADO Voice</title>
+    <link rel="stylesheet" href="/v2/styles.css">
+    <script type="module" src="/v2/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#experience">Skip to experience</a>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="aurora aurora-one" aria-hidden="true"></div>
+    <div class="aurora aurora-two" aria-hidden="true"></div>
+
+    <!--
+    <header class="site-header">
+      <a class="brand" href="/v2/" aria-label="Azure DevOps ADO Voice home">
+        <img class="devops-logo" src="/v2/assets/ado.svg" alt="Azure DevOps">
+        <span><strong>ADO Voice</strong></span>
+      </a>
+    </header>
+    -->
+
+    <main id="experience">
+      <section id="awakening" class="scene awakening" aria-labelledby="awakening-title">
+        <div class="scene-copy">
+          <h1 id="awakening-title">ADO<br><em>Voice.</em></h1>
+          <div class="voice-invitation" aria-live="polite">
+            <span class="voice-orb-small" aria-hidden="true"><i></i></span>
+            <div><small>Wake phrase</small><strong>“Hey ADO”</strong></div>
+          </div>
+          <div class="gate-actions">
+            <button id="listen-button" class="primary-action" type="button"><span class="mic-icon" aria-hidden="true">●</span><span>Enable voice</span></button>
+            <button id="demo-unlock" class="text-action" type="button">Preview without microphone <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="gate-message" class="status-message" role="status">Your microphone stays off until you enable it.</p>
+        </div>
+
+        <div id="core-stage" class="core-stage" aria-hidden="true">
+          <canvas id="particle-canvas"></canvas>
+          <div class="orbit orbit-outer"><i></i><i></i><i></i></div>
+          <div class="orbit orbit-mid"><i></i><i></i></div>
+          <div class="orbit orbit-inner"></div>
+          <div class="energy-core ado-hero-core" style="width:12rem;height:12rem;border:0;background:transparent;box-shadow:none"><img class="core-devops-logo ado-hero-logo" style="width:11rem;height:11rem;opacity:1!important;transform:none!important;animation:none!important" src="/v2/assets/ado.svg" alt="Azure DevOps"></div>
+          <div class="scan-line"></div>
+          <div class="service-system" aria-label="Azure DevOps services" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform-origin:50% 50%;animation:service-system-orbit 36s linear infinite!important">
+            <span class="service-orbit service-orbit-one" style="animation:orbit-line-arrive 1.6s ease-out .45s both" aria-hidden="true"></span>
+            <span class="service-orbit service-orbit-two" style="animation:orbit-line-arrive 1.6s ease-out .55s both" aria-hidden="true"></span>
+            <span class="service-orbit service-orbit-three" style="animation:orbit-line-arrive 1.6s ease-out .65s both" aria-hidden="true"></span>
+            <span class="service-orbit service-orbit-four" style="animation:orbit-line-arrive 1.6s ease-out .75s both" aria-hidden="true"></span>
+            <span class="service-orbit service-orbit-five" style="animation:orbit-line-arrive 1.6s ease-out .85s both" aria-hidden="true"></span>
+            <span class="service-planet service-boards" style="position:absolute;top:11%;left:50%;width:6rem!important;height:6rem!important;transform:translate(-50%,-50%);animation:service-planet-arrive 1.15s cubic-bezier(.16,1,.3,1) .72s both"><img style="width:4.2rem!important;height:4.2rem!important" src="/v2/assets/boards.svg" alt="Boards"></span>
+            <span class="service-planet service-repos" style="position:absolute;top:30%;left:86%;width:6rem!important;height:6rem!important;transform:translate(-50%,-50%);animation:service-planet-arrive 1.15s cubic-bezier(.16,1,.3,1) .86s both"><img style="width:4.2rem!important;height:4.2rem!important" src="/v2/assets/repos.svg" alt="Repos"></span>
+            <span class="service-planet service-pipelines" style="position:absolute;top:72%;left:80%;width:6rem!important;height:6rem!important;transform:translate(-50%,-50%);animation:service-planet-arrive 1.15s cubic-bezier(.16,1,.3,1) 1s both"><img style="width:4.2rem!important;height:4.2rem!important" src="/v2/assets/azure-devops-overview.svg" alt="Pipelines"></span>
+            <span class="service-planet service-tests" style="position:absolute;top:72%;left:20%;width:6rem!important;height:6rem!important;transform:translate(-50%,-50%);animation:service-planet-arrive 1.15s cubic-bezier(.16,1,.3,1) 1.14s both"><img style="width:4.2rem!important;height:4.2rem!important" src="/v2/assets/test-plans.svg" alt="Test Plans"></span>
+            <span class="service-planet service-artifacts" style="position:absolute;top:30%;left:14%;width:6rem!important;height:6rem!important;transform:translate(-50%,-50%);animation:service-planet-arrive 1.15s cubic-bezier(.16,1,.3,1) 1.28s both"><img style="width:4.2rem!important;height:4.2rem!important" src="/v2/assets/artifacts.svg" alt="Artifacts"></span>
+          </div>
+        </div>
+        <div class="floor-grid" aria-hidden="true"></div>
+      </section>
+
+      <section id="assembly" class="scene assembly" aria-labelledby="assembly-title" aria-hidden="true">
+        <div class="assembly-heading">
+          <h2 id="assembly-title">Assembling your <em>agent squad.</em></h2>
+          <p id="assembly-subtitle">Six specialists. One evidence chain. Zero guesswork.</p>
+        </div>
+
+        <div class="agent-universe" aria-label="Agent initialization status">
+          <div class="universe-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="squad-core" aria-hidden="true"><img class="core-devops-logo" src="/v2/assets/ado.svg" alt="Azure DevOps"><small>ORCHESTRATOR</small></div>
+          <ol id="agent-list" class="agent-list">
+            <li class="agent" style="--angle: -150deg; --accent: #6ee7ff" data-agent="Log Analysis" data-code="LOG"><span class="agent-node">01</span><div><small>Signal hunter</small><strong>Log Analysis</strong><em>Awaiting link</em></div></li>
+            <li class="agent" style="--angle: -90deg; --accent: #9b8cff" data-agent="Azure DevOps" data-code="ADO"><span class="agent-node">02</span><div><small>Platform specialist</small><strong>Azure DevOps</strong><em>Awaiting link</em></div></li>
+            <li class="agent" style="--angle: -30deg; --accent: #4df0b5" data-agent="Evidence Validation" data-code="EVD"><span class="agent-node">03</span><div><small>Trust guardian</small><strong>Evidence Validation</strong><em>Awaiting link</em></div></li>
+            <li class="agent" style="--angle: 30deg; --accent: #ffb86b" data-agent="Root Cause" data-code="RCA"><span class="agent-node">04</span><div><small>Hypothesis engine</small><strong>Root Cause</strong><em>Awaiting link</em></div></li>
+            <li class="agent" style="--angle: 90deg; --accent: #ff6fae" data-agent="Kusto Query" data-code="KQL"><span class="agent-node">05</span><div><small>Telemetry navigator</small><strong>Kusto Query</strong><em>Awaiting link</em></div></li>
+            <li class="agent" style="--angle: 150deg; --accent: #f4e66d" data-agent="Summary" data-code="SUM"><span class="agent-node">06</span><div><small>Incident narrator</small><strong>Summary</strong><em>Awaiting link</em></div></li>
+          </ol>
+        </div>
+
+        <div class="initialization-console" aria-live="polite">
+          <div><span class="console-dot"></span><small>Initialization stream</small></div>
+          <strong id="console-text">SECURE CHANNEL ESTABLISHED</strong>
+          <span id="agent-progress">00 / 06</span>
+        </div>
+
+        <section id="mission-control" class="mission-control" aria-labelledby="mission-title" hidden>
+          <div class="mission-copy">
+            <span class="ready-check" aria-hidden="true">✓</span>
+            <div><p class="eyebrow">All agents online</p><h3 id="mission-title">What are we up to?</h3><p>Tell the squad what you want to investigate.</p></div>
+          </div>
+          <div id="listener" class="listener" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mission-input">
+            <label class="sr-only" for="mission-command">Describe your task</label>
+            <input id="mission-command" autocomplete="off" placeholder="Say or type “log analysis”">
+            <button id="mission-mic" type="button" aria-label="Speak task"><span aria-hidden="true">●</span></button>
+            <button id="send-command" type="button">Send <span aria-hidden="true">↗</span></button>
+          </div>
+          <button id="log-analysis-chip" class="suggestion" type="button"><span>⌁</span> Log analysis</button>
+          <p id="mission-status" class="status-message" role="status">Voice and keyboard are ready.</p>
+        </section>
+      </section>
+    </main>
+
+    <div id="command-center" class="command-center" hidden>
+      <aside id="workspace-sidebar" class="workspace-sidebar" aria-label="Command center navigation">
+        <div class="workspace-brand">
+          <img class="devops-logo" src="/v2/assets/azure-devops-overview.svg" alt="Azure DevOps">
+          <div><strong>ADO Voice</strong></div>
+          <button id="close-nav" class="nav-close" type="button" aria-label="Close navigation">×</button>
+        </div>
+        <nav class="workspace-nav" aria-label="Workspace sections">
+          <p>Workspace</p>
+          <a class="workspace-nav-item active" href="#workspace-overview"><img src="/v2/assets/ado.svg" alt=""><strong>Overview</strong><small>Live posture</small></a>
+          <a class="workspace-nav-item" href="#workspace-evidence"><img src="/v2/assets/boards.svg" alt=""><strong>Boards</strong><small>Evidence scan</small></a>
+          <a class="workspace-nav-item" href="#workspace-findings"><img src="/v2/assets/repos.svg" alt=""><strong>Repos</strong><small>Signals</small></a>
+          <a class="workspace-nav-item" href="#workspace-rca"><img src="/v2/assets/azure-devops-overview.svg" alt=""><strong>Pipelines</strong><small>Assessment</small></a>
+          <p>Intelligence</p>
+          <a class="workspace-nav-item" href="#workspace-kusto"><img src="/v2/assets/azure-devops-test-plans.svg" alt=""><strong>Test Plans</strong><small>Safe templates</small></a>
+          <a class="workspace-nav-item" href="#workspace-reports"><img src="/v2/assets/azure-devops-artifacts.svg" alt=""><strong>Artifacts</strong><small>Grounded outputs</small></a>
+          <a class="workspace-nav-item" href="#workspace-integrations"><img src="/v2/assets/ado.svg" alt=""><strong>Compliance</strong><small>Agency &amp; MCP</small></a>
+          <a class="workspace-nav-item" href="#workspace-integrations"><img src="/v2/assets/ado.svg" alt=""><strong>Agency Hub</strong><small>Connected tools</small></a>
+          <a class="workspace-nav-item" href="#workspace-integrations"><img src="/v2/assets/ado.svg" alt=""><strong>DevOps Assistant</strong><small>Voice support</small></a>
+        </nav>
+        <div class="workspace-trust"><span>✓</span><div><strong>Local-first boundary</strong><small>Evidence stays in this process</small></div></div>
+      </aside>
+
+      <button id="nav-backdrop" class="nav-backdrop" type="button" aria-label="Close navigation" hidden></button>
+
+      <div class="workspace-shell">
+        <header class="workspace-header">
+          <div class="workspace-header-start">
+            <button id="nav-toggle" class="square-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+            <div><p class="workspace-path">COMMAND CENTER / <span id="current-section">OVERVIEW</span></p><h1>Incident workspace</h1></div>
+          </div>
+          <div class="workspace-actions">
+            <span id="workspace-health" class="signal-badge"><i></i> Connecting</span>
+            <button id="workspace-command-trigger" class="command-key" type="button" aria-haspopup="dialog"><span>⌕</span> Command <kbd>Ctrl K</kbd></button>
+            <button id="replay-intro" class="square-button" type="button" aria-label="Replay awakening sequence">↺</button>
+          </div>
+        </header>
+
+        <main id="workspace-main" class="workspace-main">
+          <section id="workspace-overview" class="workspace-section overview-section" aria-labelledby="overview-title">
+            <div class="workspace-hero-copy">
+              <p class="section-code">LIVE INCIDENT POSTURE</p>
+              <h2 id="overview-title">All agents standing by.</h2>
+              <p>Turn local evidence into an explainable investigation path—from first signal to customer-ready update.</p>
+              <div class="workspace-hero-actions">
+                <button id="hero-analyze" class="workspace-primary" type="button"><span>⌁</span> Start evidence analysis</button>
+                <button id="hero-voice" class="workspace-secondary" type="button"><span>●</span> Voice command</button>
+              </div>
+            </div>
+            <div class="readiness-orbit" aria-label="Six of six agents online">
+              <div class="readiness-core"><strong>6/6</strong><small>AGENTS ONLINE</small></div>
+              <i style="--p: 0deg; --c: #70e7ff"></i><i style="--p: 60deg; --c: #9b8cff"></i><i style="--p: 120deg; --c: #4df0b5"></i><i style="--p: 180deg; --c: #ffb86b"></i><i style="--p: 240deg; --c: #ff6fae"></i><i style="--p: 300deg; --c: #f4e66d"></i>
+            </div>
+          </section>
+
+          <section class="metric-ribbon" aria-label="Session metrics">
+            <article><span class="metric-icon cyan">◉</span><div><small>Session</small><strong id="dashboard-session">Ready</strong></div><em id="session-detail">Local mode</em></article>
+            <article><span class="metric-icon violet">⌁</span><div><small>Evidence</small><strong id="dashboard-files">0 files</strong></div><em id="bytes-analyzed">0 bytes</em></article>
+            <article><span class="metric-icon green">◇</span><div><small>Findings</small><strong id="dashboard-findings">0 signals</strong></div><em id="severity-summary">No severity</em></article>
+            <article><span class="metric-icon amber">◎</span><div><small>Confidence</small><strong id="dashboard-confidence">—</strong></div><em>Evidence-bound</em></article>
+          </section>
+
+          <section class="workspace-grid" aria-label="Incident overview panels">
+            <article class="ops-panel agent-rail-panel">
+              <div class="ops-heading"><div><p class="section-code">ORCHESTRATION</p><h2>Agent activity</h2></div><span id="agent-run-state" class="micro-status">STANDBY</span></div>
+              <ol id="dashboard-agent-list" class="dashboard-agents">
+                <li data-stage="log"><span>01</span><div><strong>Log Analysis</strong><small>Extract signals and failure patterns</small></div><em>Ready</em></li>
+                <li data-stage="ado"><span>02</span><div><strong>Azure DevOps</strong><small>Correlate platform-specific context</small></div><em>Ready</em></li>
+                <li data-stage="evidence"><span>03</span><div><strong>Evidence Validation</strong><small>Verify every supported claim</small></div><em>Ready</em></li>
+                <li data-stage="rca"><span>04</span><div><strong>Root Cause</strong><small>Rank grounded hypotheses</small></div><em>Ready</em></li>
+                <li data-stage="kusto"><span>05</span><div><strong>Kusto Query</strong><small>Generate safe query templates</small></div><em>Ready</em></li>
+                <li data-stage="summary"><span>06</span><div><strong>Summary</strong><small>Shape operator and customer outputs</small></div><em>Ready</em></li>
+              </ol>
+            </article>
+
+            <article class="ops-panel voice-console-panel">
+              <div class="ops-heading"><div><p class="section-code">VOICE CONSOLE</p><h2>Talk to the squad</h2></div><span id="dashboard-voice-state" class="micro-status">IDLE</span></div>
+              <button id="dashboard-voice-button" class="dashboard-voice-orb" type="button" aria-label="Start voice command"><span>●</span><i></i><i></i></button>
+              <p class="voice-prompt">Say <strong>“Hey ADO, analyze the local logs”</strong></p>
+              <div class="voice-command-row">
+                <label class="sr-only" for="dashboard-command">Type a command</label>
+                <input id="dashboard-command" value="Hey ADO, analyze the local logs" autocomplete="off">
+                <button id="preview-command" type="button">Preview ↗</button>
+              </div>
+              <div id="intent-preview" class="intent-preview" hidden>
+                <div><small>DETECTED INTENT</small><strong id="intent-name">—</strong><p id="intent-description">—</p></div>
+                <div><button id="cancel-intent" type="button">Cancel</button><button id="run-intent" type="button">Run</button></div>
+              </div>
+              <p id="dashboard-message" class="dashboard-message" role="status" aria-live="polite">Voice and keyboard controls are ready.</p>
+            </article>
+          </section>
+
+          <section id="workspace-evidence" class="workspace-section operational-section" aria-labelledby="evidence-title">
+            <div class="section-intro"><div><p class="section-code">01 / LOCAL EVIDENCE</p><h2 id="evidence-title">Define the scan boundary.</h2><p>Only supported diagnostic files inside the configured workspace are inspected.</p></div><button id="analyze-workspace" class="workspace-primary" type="button"><span>⌁</span> Scan &amp; analyze</button></div>
+            <div class="evidence-layout">
+              <div class="scan-form">
+                <label>Relative path<input id="scan-path" value="." autocomplete="off"><small>Resolved against the secured workspace root</small></label>
+                <div class="scan-form-row"><label>Maximum files<input id="max-files" type="number" min="1" max="10000" value="500"></label><label>Additional exclusions<input id="scan-exclusions" placeholder="artifacts, generated"></label></div>
+                <div id="selected-source" class="selected-source"><span>⌗</span><div><small>ACTIVE SOURCE</small><strong>Workspace root</strong></div><button id="change-source" type="button">Change</button></div>
+              </div>
+              <div class="scan-visual" aria-hidden="true"><div class="scan-file-stack"><i></i><i></i><i></i><span>LOG</span></div><p id="scan-visual-label">AWAITING EVIDENCE</p><div class="scan-bar"><i></i></div></div>
+            </div>
+            <div id="scan-summary" class="scan-summary"><span>○</span><strong>No scan completed</strong><small>Start analysis to populate the evidence chain.</small></div>
+          </section>
+
+          <section id="workspace-findings" class="workspace-section operational-section" aria-labelledby="findings-title">
+            <div class="section-intro"><div><p class="section-code">02 / STRUCTURED FINDINGS</p><h2 id="findings-title">Evidence-backed signals.</h2><p>Every finding carries a source location, sanitized evidence, confidence, and next action.</p></div><span id="finding-count" class="count-pill">0 FINDINGS</span></div>
+            <div id="findings-list" class="findings-board empty-board"><div class="empty-orbit"><span>◇</span><i></i></div><strong>No signals mapped yet</strong><p>Run a local evidence analysis to reveal failure patterns.</p></div>
+          </section>
+
+          <section id="workspace-rca" class="workspace-section operational-section" aria-labelledby="rca-title">
+            <div class="section-intro"><div><p class="section-code">03 / ROOT CAUSE</p><h2 id="rca-title">From signals to a defensible assessment.</h2></div><span class="safe-pill">EVIDENCE ONLY</span></div>
+            <div class="rca-layout">
+              <article class="root-cause-output"><small>LEADING ASSESSMENT</small><p id="root-cause-text">Insufficient evidence. Complete a local scan before drawing a conclusion.</p></article>
+              <article><div class="ops-heading"><div><p class="section-code">NEXT MOVES</p><h3>Recommended actions</h3></div></div><ol id="recommended-actions" class="recommended-actions"><li><span>01</span><p>Awaiting evidence-grounded recommendations.</p></li></ol></article>
+            </div>
+          </section>
+
+          <section id="workspace-kusto" class="workspace-section operational-section" aria-labelledby="kusto-title">
+            <div class="section-intro"><div><p class="section-code">04 / KUSTO LAB</p><h2 id="kusto-title">Queries with the safety on.</h2><p>Parameterized investigation templates are generated but never auto-executed.</p></div><span class="safe-pill">NEVER AUTO-RUN</span></div>
+            <div id="kusto-list" class="kusto-workbench empty-board"><div class="empty-orbit"><span>⌘</span><i></i></div><strong>No templates generated</strong><p>Queries will appear after an evidence-backed analysis.</p></div>
+          </section>
+
+          <section id="workspace-reports" class="workspace-section operational-section" aria-labelledby="reports-title">
+            <div class="section-intro"><div><p class="section-code">05 / INCIDENT OUTPUTS</p><h2 id="reports-title">One evidence chain. Four narratives.</h2></div><div class="report-actions"><button id="copy-report" type="button" disabled>Copy</button><button id="export-report" type="button" disabled>Export JSON</button><button id="speak-report" type="button" disabled>Speak summary</button></div></div>
+            <div class="report-tabs" role="tablist" aria-label="Report type"><button class="report-tab active" type="button" role="tab" data-report="rca_summary">RCA summary</button><button class="report-tab" type="button" role="tab" data-report="lqr">LQR</button><button class="report-tab" type="button" role="tab" data-report="customer_update">Customer update</button><button class="report-tab" type="button" role="tab" data-report="internal_notes">Internal notes</button></div>
+            <pre id="report-output" class="report-document">No report generated yet.</pre>
+          </section>
+
+          <section id="workspace-integrations" class="workspace-section operational-section" aria-labelledby="integrations-title">
+            <div class="section-intro"><div><p class="section-code">06 / EXTENSIONS</p><h2 id="integrations-title">Controlled integrations.</h2><p>Every external capability remains explicit, allowlisted, and visible.</p></div></div>
+            <div class="integration-grid">
+              <article class="integration-card"><img class="integration-devops-logo" src="/v2/assets/ado.svg" alt="Azure DevOps"><div><small>LOCAL ADAPTER</small><h3>Agency Hub</h3><p>Detect the installed executable and allowlist only discovered commands.</p></div><button id="refresh-agency" type="button">Detect CLI</button><pre id="agency-output">Not checked.</pre></article>
+              <article class="integration-card"><div class="integration-icon mcp">M</div><div><small>APPROVAL GATE</small><h3>MCP providers</h3><p id="trip-warning">Verify current TRiP approval requirements before use.</p></div><div id="mcp-provider-list" class="provider-list"><span>Loading provider registry…</span></div></article>
+            </div>
+          </section>
+        </main>
+        <footer class="workspace-footer"><span>Azure DevOps · ADO Voice</span><span>Local-first · Explainable · Operator controlled</span></footer>
+      </div>
+    </div>
+
+    <button id="skip-sequence" class="skip-sequence" type="button" hidden>Skip sequence</button>
+
+    <dialog id="folder-dialog" class="folder-dialog" aria-labelledby="folder-title">
+      <button id="close-dialog" class="dialog-close" type="button" aria-label="Close folder selector">×</button>
+      <div class="folder-visual" aria-hidden="true"><span>⌁</span><i></i><i></i></div>
+      <p class="eyebrow">Log analysis protocol</p>
+      <h2 id="folder-title">Choose the evidence folder.</h2>
+      <p>ADO will only inspect supported diagnostic files in the folder you approve. Selection remains local to this browser.</p>
+      <div id="folder-selection" class="folder-selection"><span aria-hidden="true">⌗</span><div><small>Selected source</small><strong>No folder selected</strong></div></div>
+      <input id="folder-fallback" class="sr-only" type="file" webkitdirectory multiple>
+      <div class="dialog-actions">
+        <button id="choose-folder" class="primary-action" type="button">Select folder</button>
+        <button id="begin-analysis" class="secondary-action" type="button" disabled>Initialize analysis</button>
+      </div>
+      <p id="folder-support" class="folder-support"></p>
+    </dialog>
+
+    <div id="analysis-overlay" class="analysis-overlay" aria-live="polite" hidden>
+      <div class="analysis-header">
+        <p class="eyebrow"><span></span> Squad deployed</p>
+        <h2 id="analysis-title">Agents are reading the evidence.</h2>
+        <p id="analysis-folder">Preparing selected folder</p>
+      </div>
+      <div class="collaboration-stage" aria-label="Agent collaboration status">
+        <div class="collaboration-grid" aria-hidden="true"></div>
+        <div class="message-trail message-trail-one" aria-hidden="true">signal → validate</div>
+        <div class="message-trail message-trail-two" aria-hidden="true">query ↔ correlate</div>
+        <div class="message-trail message-trail-three" aria-hidden="true">hypothesis → summarize</div>
+        <div class="analysis-reactor" aria-hidden="true"><img class="core-devops-logo" src="/v2/assets/ado.svg" alt="Azure DevOps"><i></i><i></i></div>
+        <ol class="analysis-agents" aria-label="Six agents processing">
+          <li class="analysis-agent" data-analysis-agent="log"><span>01</span><div><strong>Log Analysis</strong><small>Reading signals</small></div></li>
+          <li class="analysis-agent" data-analysis-agent="ado"><span>02</span><div><strong>Azure DevOps</strong><small>Finding context</small></div></li>
+          <li class="analysis-agent" data-analysis-agent="evidence"><span>03</span><div><strong>Evidence</strong><small>Checking trust</small></div></li>
+          <li class="analysis-agent" data-analysis-agent="rca"><span>04</span><div><strong>Root Cause</strong><small>Testing theories</small></div></li>
+          <li class="analysis-agent" data-analysis-agent="kusto"><span>05</span><div><strong>Kusto Query</strong><small>Connecting telemetry</small></div></li>
+          <li class="analysis-agent" data-analysis-agent="summary"><span>06</span><div><strong>Summary</strong><small>Shaping outcome</small></div></li>
+        </ol>
+      </div>
+      <div class="analysis-footer">
+        <div class="analysis-phase"><span class="phase-dot"></span><strong id="analysis-phase">Processing independently</strong><small id="analysis-message">The squad is comparing evidence locally.</small></div>
+        <div class="analysis-progress" role="progressbar" aria-label="Agent collaboration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="analysis-progress-fill"></i></div>
+        <button id="enter-command-center" class="secondary-action" type="button" hidden>Enter command center</button>
+      </div>
+    </div>
+
+    <dialog id="outcome-dialog" class="outcome-dialog" aria-labelledby="outcome-title">
+      <div class="outcome-mark" aria-hidden="true"><span>✓</span><i></i><i></i></div>
+      <p class="eyebrow"><span></span> Squad synthesis complete</p>
+      <h2 id="outcome-title">The agents found a path forward.</h2>
+      <p id="outcome-source">Evidence source ready for review.</p>
+      <div class="outcome-summary"><span class="outcome-icon">◇</span><div><small>COLLABORATIVE OUTCOME</small><strong id="outcome-summary-text">Signals correlated and validated.</strong><p>Open the command center to inspect evidence, reasoning, and recommended next moves.</p></div></div>
+      <div class="dialog-actions"><button id="review-outcome" class="primary-action" type="button">Review outcome ↗</button><button id="close-outcome" class="secondary-action" type="button">Keep exploring</button></div>
+    </dialog>
+
+    <dialog id="workspace-command-palette" class="workspace-command-palette" aria-labelledby="palette-title">
+      <div class="palette-search"><span>⌕</span><label class="sr-only" for="palette-input">Search commands</label><input id="palette-input" type="search" placeholder="Type a command…" autocomplete="off"><kbd>ESC</kbd></div>
+      <div class="palette-body"><p id="palette-title">QUICK ACTIONS</p><div id="palette-list" class="palette-list">
+        <button type="button" data-action="analyze" data-search="scan analyze evidence"><span>⌁</span><div><strong>Scan and analyze</strong><small>Deploy all six agents on local evidence</small></div><kbd>↵</kbd></button>
+        <button type="button" data-action="voice" data-search="voice command microphone"><span>◉</span><div><strong>Voice command</strong><small>Talk to the agent squad</small></div></button>
+        <button type="button" data-action="findings" data-search="findings signals evidence"><span>◇</span><div><strong>View findings</strong><small>Open structured evidence-backed signals</small></div></button>
+        <button type="button" data-action="reports" data-search="reports rca lqr customer"><span>▤</span><div><strong>Open reports</strong><small>Review incident-ready narratives</small></div></button>
+        <button type="button" data-action="agency" data-search="agency cli integrations"><span>⊞</span><div><strong>Detect Agency CLI</strong><small>Refresh the local adapter registry</small></div></button>
+      </div><p id="palette-empty" class="palette-empty" hidden>No matching commands</p></div>
+      <footer><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span></footer>
+    </dialog>
+    <div id="workspace-toast" class="workspace-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

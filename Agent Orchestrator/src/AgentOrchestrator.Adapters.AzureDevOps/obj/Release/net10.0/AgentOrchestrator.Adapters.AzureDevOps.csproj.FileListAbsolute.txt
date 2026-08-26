@@ -1,0 +1,17 @@
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.csproj.AssemblyReference.cache
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.GeneratedMSBuildEditorConfig.editorconfig
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.AssemblyInfoInputs.cache
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.AssemblyInfo.cs
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.csproj.CoreCompileInputs.cache
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\bin\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.deps.json
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\bin\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\bin\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.pdb
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\bin\Release\net10.0\AgentOrchestrator.Contracts.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\bin\Release\net10.0\AgentOrchestrator.Core.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\bin\Release\net10.0\AgentOrchestrator.Contracts.pdb
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\bin\Release\net10.0\AgentOrchestrator.Core.pdb
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\AgentOrc.D01EB26F.Up2Date
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\refint\AgentOrchestrator.Adapters.AzureDevOps.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\AgentOrchestrator.Adapters.AzureDevOps.pdb
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Adapters.AzureDevOps\obj\Release\net10.0\ref\AgentOrchestrator.Adapters.AzureDevOps.dll

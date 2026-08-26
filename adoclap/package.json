@@ -1,0 +1,14 @@
+{
+  "name": "ado-voice-copilot-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Typed browser client for ADO Voice Copilot",
+  "scripts": {
+    "build": "tsc --project tsconfig.json && tsc --project v2/tsconfig.json",
+    "check": "tsc --project tsconfig.json --noEmit && tsc --project v2/tsconfig.json --noEmit",
+    "watch": "tsc --project tsconfig.json --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

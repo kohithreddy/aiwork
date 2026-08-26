@@ -1,0 +1,188 @@
+2026-07-31T09:40:30.5323191Z ##[section]Starting: Prepare job Samiksha
+2026-07-31T09:40:30.6676763Z ContinueOnError: False
+2026-07-31T09:40:30.6676763Z TimeoutInMinutes: 60
+2026-07-31T09:40:30.6676763Z CancelTimeoutInMinutes: 5
+2026-07-31T09:40:30.6676763Z Expand:
+2026-07-31T09:40:30.6676763Z   MaxConcurrency: 0
+2026-07-31T09:40:30.7667439Z   ########## System Pipeline Decorator(s) ##########
+
+2026-07-31T09:40:30.7667439Z   Begin evaluating template 'system-pre-steps.yml'
+Evaluating: eq('true', variables['system.debugContext'])
+Expanded: eq('true', Null)
+Result: False
+Evaluating: resources['repositories']['self']
+Expanded: Object
+Result: True
+Evaluating: not(containsValue(job['steps']['*']['task']['id'], '6d15af64-176c-496d-b583-fd2ae21d4df4'))
+Expanded: not(containsValue(Object, '6d15af64-176c-496d-b583-fd2ae21d4df4'))
+Result: True
+Evaluating: resources['repositories']['self']['checkoutOptions']
+Result: Object
+Evaluating: pair['key']
+Result: 'fetchDepth'
+Evaluating: pair['value']
+Result: '1'
+Evaluating: pair['key']
+Result: 'lfs'
+Evaluating: pair['value']
+Result: 'false'
+Finished evaluating template 'system-pre-steps.yml'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps:
+- task: 6d15af64-176c-496d-b583-fd2ae21d4df4@1
+  inputs:
+    repository: self
+    fetchDepth: 1
+    lfs: false
+
+
+2026-07-31T09:40:30.8321844Z   ########## 1esblue.build-security-monitoring.autoinject-task ##########
+
+2026-07-31T09:40:30.8321844Z   Begin evaluating template 'build-security-monitoring-pipeline-decorator.yml@'
+Evaluating: or(eq(variables['BUILDSECMON_OPT_IN'], 'true'), eq(variables['EOCompliance-mac'], 'true'))
+Expanded: or(eq(Null, 'true'), eq(Null, 'true'))
+Result: False
+Finished evaluating template 'build-security-monitoring-pipeline-decorator.yml@'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps: []
+
+
+2026-07-31T09:40:30.8678594Z   ########## asg-cloudtest.1es-resource-management-enforcement.1es-hosted-pool-enforcement-decorator ##########
+
+2026-07-31T09:40:30.8678594Z   Begin evaluating template 'hosted-pool-decorator.yml@'
+Finished evaluating template 'hosted-pool-decorator.yml@'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps:
+- task: 1ESHostedPoolValidation@1
+  displayName: 'Agent Pool Validation'
+
+
+2026-07-31T09:40:30.8716236Z   Validating expression syntax: <always()>
+2026-07-31T09:40:30.8716236Z   ########## ms-securitydevops.ms-dfd-code-to-cloud.MSDSecurityStartDecorator ##########
+
+2026-07-31T09:40:30.8716236Z   Begin evaluating template 'DfDExtension/DfDPreJobExtension.yml@'
+Finished evaluating template 'DfDExtension/DfDPreJobExtension.yml@'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps:
+- task: MicrosoftSecurityDevOps@1
+  displayName: 'Microsoft Defender for DevOps Container Mapping Start'
+  timeoutInMinutes: 2
+  condition: always()
+  continueOnError: true
+  inputs:
+    command: 'pre-job'
+
+
+2026-07-31T09:40:30.8768049Z   ########## ms.advancedsecurity-tasks.dependency-scanning-decorator ##########
+
+2026-07-31T09:40:30.8768049Z   Begin evaluating template 'assets/dependency-scanning-injection-decorator.yml@'
+Evaluating: and(or(eq(resources['repositories']['self']['ref'], resources['repositories']['self']['defaultBranch']), and(eq(variables['build.reason'], 'PullRequest'), eq(variables['system.pullrequest.targetbranch'], resources['repositories']['self']['defaultBranch']))), or(eq(resources['repositories']['__designer_repo']['ref'], resources['repositories']['__designer_repo']['defaultBranch']), and(eq(variables['build.reason'], 'PullRequest'), eq(variables['system.pullrequest.targetbranch'], resources['repositories']['__designer_repo']['defaultBranch']))), or(eq(resources['repositories']['self']['type'], 'Git'), eq(resources['repositories']['__designer_repo']['type'], 'Git')), eq(variables['build.advancedSecurityEnabled'], 'true'), eq(variables['build.dependencyScanningInjectionEnabled'], 'true'))
+Expanded: and(or(eq('refs/heads/icm', 'refs/heads/empty'), and(eq('Schedule', 'PullRequest'), eq(variables['system.pullrequest.targetbranch'], resources['repositories']['self']['defaultBranch']))), or(eq(resources['repositories']['__designer_repo']['ref'], resources['repositories']['__designer_repo']['defaultBranch']), and(eq(variables['build.reason'], 'PullRequest'), eq(variables['system.pullrequest.targetbranch'], resources['repositories']['__designer_repo']['defaultBranch']))), or(eq(resources['repositories']['self']['type'], 'Git'), eq(resources['repositories']['__designer_repo']['type'], 'Git')), eq(variables['build.advancedSecurityEnabled'], 'true'), eq(variables['build.dependencyScanningInjectionEnabled'], 'true'))
+Result: False
+Finished evaluating template 'assets/dependency-scanning-injection-decorator.yml@'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps: []
+
+
+2026-07-31T09:40:30.8829238Z   Validating expression syntax: <and(succeeded(), ne(variables['CG_RAN'], 'true'))>
+2026-07-31T09:40:30.8829238Z   ########## ms.vss-governance-buildtask.governance-required-task ##########
+
+2026-07-31T09:40:30.8829238Z   Begin evaluating template 'component-governance-pipeline-decorator.yml@'
+Evaluating: not(or(containsValue(job['steps']['*']['task']['id'], 'a9b6c098-b7d0-4298-9ccd-b850cb24b52c'), containsValue(job['steps']['*']['task']['id'], 'd6dfb520-78f6-433a-aadb-fbd684bb1213')))
+Expanded: not(or(containsValue(Object, 'a9b6c098-b7d0-4298-9ccd-b850cb24b52c'), containsValue(Object, 'd6dfb520-78f6-433a-aadb-fbd684bb1213')))
+Result: True
+Evaluating: and(eq(resources['repositories']['self']['ref'], resources['repositories']['self']['defaultBranch']), eq(resources['repositories']['__designer_repo']['ref'], resources['repositories']['__designer_repo']['defaultBranch']), or(eq(resources['repositories']['self']['type'], 'Git'), eq(resources['repositories']['__designer_repo']['type'], 'Git'), eq(resources['repositories']['self']['type'], 'Github'), eq(resources['repositories']['__designer_repo']['type'], 'Github'), eq(resources['repositories']['self']['type'], 'GitHubEnterprise'), eq(resources['repositories']['__designer_repo']['type'], 'GitHubEnterprise')), ne(variables['PREVENT_RUNNING_CG'], 'true'), ne(variables['skipComponentGovernanceDetection'], 'true'))
+Expanded: and(eq('refs/heads/icm', 'refs/heads/empty'), eq(resources['repositories']['__designer_repo']['ref'], resources['repositories']['__designer_repo']['defaultBranch']), or(eq(resources['repositories']['self']['type'], 'Git'), eq(resources['repositories']['__designer_repo']['type'], 'Git'), eq(resources['repositories']['self']['type'], 'Github'), eq(resources['repositories']['__designer_repo']['type'], 'Github'), eq(resources['repositories']['self']['type'], 'GitHubEnterprise'), eq(resources['repositories']['__designer_repo']['type'], 'GitHubEnterprise')), ne(variables['PREVENT_RUNNING_CG'], 'true'), ne(variables['skipComponentGovernanceDetection'], 'true'))
+Result: False
+Evaluating: resources['repositories']['self']['defaultBranch']
+Expanded: 'refs/heads/empty'
+Result: True
+Evaluating: resources['repositories']['self']['defaultBranch']
+Result: 'refs/heads/empty'
+Finished evaluating template 'component-governance-pipeline-decorator.yml@'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps:
+- task: ComponentGovernanceComponentDetection@0
+  displayName: 'Component Detection (auto-injected by policy)'
+  name: 'cg_auto_inject'
+  inputs:
+    sourceScanPath: $(Agent.BuildDirectory)
+    autoInjected: true
+    legacyInjection: False
+    defaultBranch: refs/heads/empty
+  condition: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+  timeoutInMinutes: 12
+  continueOnError: false
+
+
+2026-07-31T09:40:31.0162337Z   ########## MS-CST-E.codeql-3000-release.finalize-decorator ##########
+
+2026-07-31T09:40:31.0162337Z   Begin evaluating template 'FinalizeDecorator.yml@'
+Evaluating: and(eq(resources['repositories']['self']['ref'], resources['repositories']['self']['defaultBranch']), eq(resources['repositories']['__designer_repo']['ref'], resources['repositories']['__designer_repo']['defaultBranch']), not(containsValue(job['steps']['*']['task']['id'], 'de37a6c9-1971-45e4-9281-d2e346187683')), ne(variables['Codeql.SkipTaskAutoInjection'], 'true'))
+Expanded: and(eq('refs/heads/icm', 'refs/heads/empty'), eq(resources['repositories']['__designer_repo']['ref'], resources['repositories']['__designer_repo']['defaultBranch']), not(containsValue(job['steps']['*']['task']['id'], 'de37a6c9-1971-45e4-9281-d2e346187683')), ne(variables['Codeql.SkipTaskAutoInjection'], 'true'))
+Result: False
+Finished evaluating template 'FinalizeDecorator.yml@'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps: []
+
+
+2026-07-31T09:40:31.0202515Z   Validating expression syntax: <always()>
+2026-07-31T09:40:31.0202515Z   ########## ms-securitydevops.ms-dfd-code-to-cloud.MSDSecurityEndDecorator ##########
+
+2026-07-31T09:40:31.0202515Z   Begin evaluating template 'DfDExtension/DfDPostJobExtension.yml@'
+Evaluating: or(and(not(containsValue(job['steps']['*']['inputs']['command'], 'post-job')), containsValue(job['steps']['*']['task']['id'], '8d616517-6390-454f-b369-6fd038d8fe96')), not(containsValue(job['steps']['*']['task']['id'], '8d616517-6390-454f-b369-6fd038d8fe96')))
+Expanded: or(and(not(containsValue(Object, 'post-job')), containsValue(Object, '8d616517-6390-454f-b369-6fd038d8fe96')), not(containsValue(job['steps']['*']['task']['id'], '8d616517-6390-454f-b369-6fd038d8fe96')))
+Result: True
+Finished evaluating template 'DfDExtension/DfDPostJobExtension.yml@'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps:
+- task: MicrosoftSecurityDevOps@1
+  displayName: 'Microsoft Defender for DevOps Container Mapping End'
+  timeoutInMinutes: 2
+  condition: always()
+  continueOnError: true
+  inputs:
+    command: 'post-job'
+
+
+2026-07-31T09:40:31.0261975Z   Validating expression syntax: <succeeded()>
+2026-07-31T09:40:31.0261975Z   ########## ms.nuget-security-analysis.nuget-security-analysis-required-task ##########
+
+2026-07-31T09:40:31.0261975Z   Begin evaluating template 'nuget-security-analysis-pipeline-decorator.yml@'
+Evaluating: and(eq(variables['SYSTEM.JOBPARALLELISMTAG'], 'Private'), or(eq(resources['repositories']['self']['type'], 'Git'), eq(resources['repositories']['__designer_repo']['type'], 'Git'), eq(resources['repositories']['self']['type'], 'Github'), eq(resources['repositories']['__designer_repo']['type'], 'Github'), eq(resources['repositories']['self']['type'], 'GitHubEnterprise'), eq(resources['repositories']['__designer_repo']['type'], 'GitHubEnterprise')), ne(variables['skipNugetSecurityAnalysis'], 'true'))
+Expanded: and(eq('Private', 'Private'), or(eq('Git', 'Git'), eq(resources['repositories']['__designer_repo']['type'], 'Git'), eq(resources['repositories']['self']['type'], 'Github'), eq(resources['repositories']['__designer_repo']['type'], 'Github'), eq(resources['repositories']['self']['type'], 'GitHubEnterprise'), eq(resources['repositories']['__designer_repo']['type'], 'GitHubEnterprise')), ne(Null, 'true'))
+Result: True
+Finished evaluating template 'nuget-security-analysis-pipeline-decorator.yml@'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps:
+- task: nuget-security-analysis@0
+  displayName: 'Secure Supply Chain Analysis (auto-injected by policy)'
+  name: 'nuget_security_analysis_auto_inject'
+  condition: succeeded()
+  timeoutInMinutes: 5
+  retryCountOnTaskFailure: 2
+
+
+2026-07-31T09:40:31.0434930Z   ########## MS-CST-E.codeql-3000-release.init-decorator ##########
+
+2026-07-31T09:40:31.0434930Z   Begin evaluating template 'InitDecorator.yml@'
+Evaluating: and(eq(resources['repositories']['self']['ref'], resources['repositories']['self']['defaultBranch']), eq(resources['repositories']['__designer_repo']['ref'], resources['repositories']['__designer_repo']['defaultBranch']), not(containsValue(job['steps']['*']['task']['id'], 'c450a110-caea-4ea9-8299-297eecc70633')), ne(variables['Codeql.SkipTaskAutoInjection'], 'true'))
+Expanded: and(eq('refs/heads/icm', 'refs/heads/empty'), eq(resources['repositories']['__designer_repo']['ref'], resources['repositories']['__designer_repo']['defaultBranch']), not(containsValue(job['steps']['*']['task']['id'], 'c450a110-caea-4ea9-8299-297eecc70633')), ne(variables['Codeql.SkipTaskAutoInjection'], 'true'))
+Result: False
+Finished evaluating template 'InitDecorator.yml@'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps: []
+
+
+2026-07-31T09:40:31.0434930Z   MaxConcurrency: 0
+2026-07-31T09:40:31.0611696Z ##[section]Finishing: Prepare job Samiksha

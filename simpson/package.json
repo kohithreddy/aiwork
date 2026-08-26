@@ -1,0 +1,27 @@
+{
+  "name": "ado-css-multiagentorchestrator",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "validate:stack": "node scripts/validate-stack.js",
+    "prestart": "node scripts/validate-stack.js",
+    "start": "node server.js",
+    "predev": "node scripts/validate-stack.js",
+    "dev": "node server.js",
+    "prebuild": "node scripts/validate-stack.js",
+    "build": "node --check server.js && node --check copilot-runner.js && node --check agent-config.js && node --check scripts/validate-stack.js && node --check agent-hooks.js && node --check scripts/attachment-policy.js && node --check scripts/attachment-utils.js && node --check workers.js && node --check app.js"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "@github/copilot": "1.0.79",
+    "@github/copilot-sdk": "^1.0.10-preview.0",
+    "adm-zip": "^0.6.0",
+    "azure-devops-ui": "^2.277.0",
+    "express": "^4.19.2",
+    "fast-xml-parser": "^5.10.1",
+    "yaml": "^2.9.0"
+  }
+}

@@ -1,0 +1,7 @@
+1. Requirements and Security Boundaries
+2. Orchestrator and Agent Contracts
+3. Documentation and Wiki Research
+4. Kusto Query Design
+5. Evidence Correlation and Verdict
+6. Web Investigation Workbench
+7. Security Validation and Production Pilot

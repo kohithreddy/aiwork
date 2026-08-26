@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="ADO Voice Copilot local-first engineering evidence dashboard"
+    >
+    <title>ADO Voice Copilot</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/redesign.css">
+    <script src="/static/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar" aria-label="Product navigation">
+        <a class="brand" href="#overview" aria-label="ADO Voice Copilot home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span><strong>ADO Voice</strong><small>Engineering copilot</small></span>
+        </a>
+        <nav class="primary-nav" aria-label="Dashboard sections">
+          <p class="nav-label">Workspace</p>
+          <a class="nav-item active" href="#overview"><span aria-hidden="true">⌂</span>Overview</a>
+          <a class="nav-item" href="#voice"><span aria-hidden="true">◉</span>Voice copilot</a>
+          <a class="nav-item" href="#evidence"><span aria-hidden="true">⌕</span>Evidence scan</a>
+          <a class="nav-item" href="#findings"><span aria-hidden="true">◇</span>Findings</a>
+          <p class="nav-label">Outputs</p>
+          <a class="nav-item" href="#root-cause"><span aria-hidden="true">◎</span>Root cause</a>
+          <a class="nav-item" href="#queries"><span aria-hidden="true">⌁</span>Kusto queries</a>
+          <a class="nav-item" href="#reports"><span aria-hidden="true">▤</span>Reports</a>
+          <a class="nav-item" href="#integrations"><span aria-hidden="true">⊞</span>Integrations</a>
+        </nav>
+        <div class="sidebar-trust">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <div><strong>Local-first</strong><small>Evidence stays in this process</small></div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+          <div class="page-title">
+            <p class="eyebrow">INCIDENT WORKSPACE</p>
+            <h1>Engineering command center</h1>
+          </div>
+          <div class="topbar-actions">
+            <span id="health-badge" class="badge neutral">Checking backend</span>
+            <button id="command-trigger" class="command-trigger" type="button" aria-haspopup="dialog">
+              <span aria-hidden="true">⌕</span>
+              Quick actions
+              <kbd>Ctrl K</kbd>
+            </button>
+            <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch color theme">☼</button>
+          </div>
+        </header>
+
+        <main id="main" class="dashboard">
+      <section id="overview" class="panel status-panel" aria-labelledby="session-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Session Status</p>
+            <h2 id="session-title">Local analysis session</h2>
+          </div>
+          <button id="export-report" class="button secondary" type="button" disabled>
+            Export Report
+          </button>
+        </div>
+        <div class="status-grid">
+          <div><span>Session Status</span><strong id="session-status">Ready</strong></div>
+          <div><span>Voice Status</span><strong id="session-voice-status">Idle</strong></div>
+          <div><span>Recognized Command</span><strong id="recognized-command">None</strong></div>
+          <div><span>Files Analyzed</span><strong id="files-analyzed">0</strong></div>
+          <div><span>Agent Activity</span><strong id="agent-activity">Waiting</strong></div>
+        </div>
+      </section>
+
+      <section id="voice" class="panel hero" aria-labelledby="voice-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Voice Copilot</p>
+            <h2 id="voice-title">Push to talk</h2>
+          </div>
+          <span id="voice-status" class="status-dot" data-state="idle">Idle</span>
+        </div>
+        <p class="muted">
+          Hold the microphone and begin with <strong>“Hey ADO”</strong>. Audio is sent
+          only to the configured Azure Speech resource after you release the button.
+        </p>
+        <div class="voice-layout">
+          <button id="talk-button" class="talk-button" type="button" disabled>
+            <span aria-hidden="true">●</span>
+            Hold to talk
+          </button>
+          <div class="voice-details">
+            <dl class="metrics">
+              <div><dt>Wake phrase</dt><dd id="wake-phrase">Hey ADO</dd></div>
+              <div><dt>Silence timeout</dt><dd id="silence-timeout">—</dd></div>
+              <div><dt>Noise handling</dt><dd id="noise-handling">—</dd></div>
+            </dl>
+            <label for="phrase-input">Typed command fallback</label>
+            <div class="input-row">
+              <input
+                id="phrase-input"
+                value="Hey ADO, analyze the local logs"
+                autocomplete="off"
+              >
+              <button id="preview-button" class="button secondary" type="button">
+                Preview
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="command-preview" class="command-preview" hidden>
+          <div>
+            <span class="eyebrow">COMMAND PREVIEW</span>
+            <strong id="preview-intent">—</strong>
+            <p id="preview-description">—</p>
+          </div>
+          <div class="button-row">
+            <button id="cancel-command" class="button ghost" type="button">Cancel</button>
+            <button id="run-command" class="button primary" type="button">Run command</button>
+          </div>
+        </div>
+        <p id="voice-message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="evidence" class="panel evidence-panel" aria-labelledby="evidence-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Local Evidence</p>
+            <h2 id="evidence-title">Workspace scan</h2>
+          </div>
+          <button id="analyze-button" class="button primary" type="button">
+            Scan &amp; analyze
+          </button>
+        </div>
+        <div class="field-grid">
+          <label>
+            Relative path
+            <input id="scan-path" value="." autocomplete="off">
+          </label>
+          <label>
+            Maximum files
+            <input id="max-files" type="number" min="1" max="10000" value="500">
+          </label>
+          <label>
+            Additional exclusions
+            <input id="exclusions" placeholder="artifacts, generated">
+          </label>
+        </div>
+        <div id="scan-summary" class="summary-strip">
+          No local files scanned yet.
+        </div>
+      </section>
+
+      <section id="findings" class="panel findings-panel" aria-labelledby="findings-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Structured Findings</p>
+            <h2 id="findings-title">Evidence-backed signals</h2>
+          </div>
+          <span id="finding-count" class="badge neutral">0 findings</span>
+        </div>
+        <div id="findings-list" class="card-list empty-state">
+          Findings include severity, confidence, file, line, sanitized evidence,
+          reasoning, potential root cause, and recommended actions.
+        </div>
+      </section>
+
+      <section id="root-cause" class="panel root-cause-panel" aria-labelledby="root-cause-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Root Cause</p>
+            <h2 id="root-cause-title">Evidence-based assessment</h2>
+          </div>
+        </div>
+        <p id="root-cause-output" class="narrative-output">Insufficient evidence</p>
+      </section>
+
+      <section class="panel actions-panel" aria-labelledby="actions-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Recommended Actions</p>
+            <h2 id="actions-title">Next investigation steps</h2>
+          </div>
+        </div>
+        <div id="actions-list" class="card-list empty-state">Insufficient evidence</div>
+      </section>
+
+      <section id="queries" class="panel queries-panel" aria-labelledby="kusto-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Kusto Queries</p>
+            <h2 id="kusto-title">Safe parameterized templates</h2>
+          </div>
+          <span class="badge safe">Never auto-executed</span>
+        </div>
+        <div id="kusto-list" class="card-list empty-state">
+          Validation, investigation, and follow-up templates appear after analysis.
+        </div>
+      </section>
+
+      <section id="reports" class="panel reports-panel" aria-labelledby="reports-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Incident Reports</p>
+            <h2 id="reports-title">Evidence-grounded outputs</h2>
+          </div>
+          <div class="button-row">
+            <button id="copy-report" class="button ghost" type="button" disabled>Copy report</button>
+            <button id="speak-summary" class="button secondary" type="button" disabled>
+              Speak voice-safe summary
+            </button>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Report type">
+          <button class="tab active" role="tab" data-report="rca_summary">RCA Summary</button>
+          <button class="tab" role="tab" data-report="lqr">LQR</button>
+          <button class="tab" role="tab" data-report="customer_update">Customer Update</button>
+          <button class="tab" role="tab" data-report="internal_notes">Internal Notes</button>
+        </div>
+        <pre id="report-output" class="report-output">No report generated yet.</pre>
+      </section>
+
+      <section class="panel customer-panel" aria-labelledby="customer-summary-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Customer Summary</p>
+            <h2 id="customer-summary-title">Customer-ready update</h2>
+          </div>
+        </div>
+        <pre id="customer-summary" class="report-output">No customer summary generated yet.</pre>
+      </section>
+
+      <section id="integrations" class="panel split-panel" aria-label="Local integrations">
+        <div aria-labelledby="agency-title">
+          <p class="section-kicker">Agency CLI</p>
+          <h2 id="agency-title">Discovered commands</h2>
+          <p class="muted">
+            The adapter probes the installed executable and allowlists only commands
+            discovered from its help output.
+          </p>
+          <button id="refresh-agency" class="button secondary" type="button">
+            Detect Agency CLI
+          </button>
+          <pre id="agency-status" class="compact-output">Not checked.</pre>
+        </div>
+        <div aria-labelledby="mcp-title">
+          <p class="section-kicker">MCP &amp; Compliance</p>
+          <h2 id="mcp-title">Disabled by default</h2>
+          <p id="trip-warning" class="warning">
+            Verify current TRiP approval requirements before use.
+          </p>
+          <p class="muted">
+            Providers are registry stubs and require global enablement, explicit provider
+            approval, and acknowledgement before customer-data use. No external log
+            transmission is implemented.
+          </p>
+          <div id="mcp-providers" class="provider-list">Loading provider registry…</div>
+        </div>
+      </section>
+        </main>
+
+        <footer>
+          Local files remain in this process. Voice uses Azure Speech SDK only when configured.
+        </footer>
+      </div>
+    </div>
+    <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button>
+    <dialog id="command-palette" class="command-palette" aria-labelledby="command-title">
+      <div class="command-search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <label class="sr-only" for="command-search">Search quick actions</label>
+        <input id="command-search" type="search" placeholder="Search actions…" autocomplete="off">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="command-body">
+        <p id="command-title" class="command-group-label">Quick actions</p>
+        <div id="command-list" class="command-list">
+          <button type="button" data-command="analyze" data-search="scan analyze local evidence"><span class="command-icon">⌕</span><span><strong>Scan and analyze</strong><small>Inspect local evidence with all agents</small></span><kbd>↵</kbd></button>
+          <button type="button" data-command="voice" data-search="voice microphone command"><span class="command-icon">◉</span><span><strong>Open voice copilot</strong><small>Jump to push-to-talk controls</small></span></button>
+          <button type="button" data-command="reports" data-search="report rca summary output"><span class="command-icon">▤</span><span><strong>View incident reports</strong><small>Open evidence-grounded outputs</small></span></button>
+          <button type="button" data-command="agency" data-search="agency cli detect integration"><span class="command-icon">⊞</span><span><strong>Detect Agency CLI</strong><small>Refresh the local command registry</small></span></button>
+          <button type="button" data-command="theme" data-search="theme light dark appearance"><span class="command-icon">◐</span><span><strong>Toggle color theme</strong><small>Switch dashboard appearance</small></span></button>
+        </div>
+        <p id="command-empty" class="command-empty" hidden>No matching actions</p>
+      </div>
+      <footer class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Select</span></footer>
+    </dialog>
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

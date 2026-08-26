@@ -1,0 +1,413 @@
+2026-07-31T09:40:43.1911623Z ##[section]Starting: Samiksha tasks test
+2026-07-31T09:40:43.4331938Z ##[section]Starting: Initialize job
+2026-07-31T09:40:43.4337292Z Agent name: 'Azure Pipelines 2'
+2026-07-31T09:40:43.4338061Z Agent machine name: 'runnervm4s271'
+2026-07-31T09:40:43.4338421Z Current agent version: '5.276.0'
+2026-07-31T09:40:43.4366321Z ##[group]Runner Image Provisioner
+2026-07-31T09:40:43.4366777Z Hosted Compute Agent
+2026-07-31T09:40:43.4367116Z Version: 20260707.563
+2026-07-31T09:40:43.4367512Z Commit: 02667638d2b423fbc733a8e32a88b44996a3ba6e
+2026-07-31T09:40:43.4367964Z Build Date: 2026-07-07T19:33:50Z
+2026-07-31T09:40:43.4368719Z Worker ID: {4dfd8c0b-2ee1-427d-a426-66dca80bf5df}
+2026-07-31T09:40:43.4369124Z Azure Region: eastasia
+2026-07-31T09:40:43.4369458Z ##[endgroup]
+2026-07-31T09:40:43.4369797Z ##[group]_internal_runner_telemetry
+2026-07-31T09:40:43.4370234Z ProcessLifetimeId: 6508fc9f-94d2-46f0-b5a1-3def736f7b14
+2026-07-31T09:40:43.4370645Z Azure Region: eastasia
+2026-07-31T09:40:43.4370966Z ##[endgroup]
+2026-07-31T09:40:43.4371381Z ##[group]Operating System
+2026-07-31T09:40:43.4371740Z Microsoft Windows Server 2025
+2026-07-31T09:40:43.4372063Z 10.0.26100
+2026-07-31T09:40:43.4372359Z Datacenter
+2026-07-31T09:40:43.4372652Z ##[endgroup]
+2026-07-31T09:40:43.4372958Z ##[group]Runner Image
+2026-07-31T09:40:43.4373299Z Image: windows-2025
+2026-07-31T09:40:43.4373640Z Version: 20260719.202.1
+2026-07-31T09:40:43.4374159Z Included Software: https://github.com/actions/runner-images/blob/win25/20260719.202/images/windows/Windows2025-Readme.md
+2026-07-31T09:40:43.4374833Z Image Release: https://github.com/actions/runner-images/releases/tag/win25%2F20260719.202
+2026-07-31T09:40:43.4375296Z ##[endgroup]
+2026-07-31T09:40:43.4379977Z Current image version: '20260719.202.1'
+2026-07-31T09:40:43.4970835Z Agent running as: 'VssAdministrator'
+2026-07-31T09:40:43.5025788Z Prepare build directory.
+2026-07-31T09:40:43.5254167Z Set build variables.
+2026-07-31T09:40:43.5271409Z Download all required tasks.
+2026-07-31T09:40:43.5350912Z Downloading task: nuget-security-analysis (0.2.218)
+2026-07-31T09:40:44.1856587Z Downloading task: 1ESHostedPoolValidation (1.0.31827999)
+2026-07-31T09:40:56.2527262Z Downloading task: MicrosoftSecurityDevOps (1.18.2)
+2026-07-31T09:40:57.1724125Z Downloading task: SqlAzureDacpacDeployment (1.276.3)
+2026-07-31T09:40:58.8435553Z Downloading task: AzureKeyVault (2.276.1)
+2026-07-31T09:41:05.1722793Z Downloading task: ComponentGovernanceComponentDetection (0.2620724.1)
+2026-07-31T09:41:06.5066039Z Checking job knob settings.
+2026-07-31T09:41:06.5068989Z    Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+2026-07-31T09:41:06.5069198Z    Knob: AgentToolsDirectory = C:\hostedtoolcache\windows Source: ${AGENT_TOOLSDIRECTORY} 
+2026-07-31T09:41:06.5070309Z    Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+2026-07-31T09:41:06.5071121Z    Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+2026-07-31T09:41:06.5072048Z    Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+2026-07-31T09:41:06.5072483Z    Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+2026-07-31T09:41:06.5073735Z    Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+2026-07-31T09:41:06.5074107Z    Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+2026-07-31T09:41:06.5074345Z    Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+2026-07-31T09:41:06.5074579Z    Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+2026-07-31T09:41:06.5074852Z    Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+2026-07-31T09:41:06.5075100Z    Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+2026-07-31T09:41:06.5078274Z    Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+2026-07-31T09:41:06.5078640Z    Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+2026-07-31T09:41:06.5079038Z    Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+2026-07-31T09:41:06.5079260Z    Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+2026-07-31T09:41:06.5079412Z    Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+2026-07-31T09:41:06.5079731Z    Knob: CheckForTaskDeprecation = true Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+2026-07-31T09:41:06.5080088Z    Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+2026-07-31T09:41:06.5080372Z    Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+2026-07-31T09:41:06.5080637Z    Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+2026-07-31T09:41:06.5080911Z    Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+2026-07-31T09:41:06.5081265Z    Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+2026-07-31T09:41:06.5081509Z    Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+2026-07-31T09:41:06.5081805Z    Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+2026-07-31T09:41:06.5082175Z    Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+2026-07-31T09:41:06.5082846Z    Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+2026-07-31T09:41:06.5083203Z    Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+2026-07-31T09:41:06.5083627Z    Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+2026-07-31T09:41:06.5083893Z    Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+2026-07-31T09:41:06.5084230Z    Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+2026-07-31T09:41:06.5084451Z    Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+2026-07-31T09:41:06.5084715Z    Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+2026-07-31T09:41:06.5084996Z    Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+2026-07-31T09:41:06.5085269Z    Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+2026-07-31T09:41:06.5085398Z Finished checking job knob settings.
+2026-07-31T09:41:06.5523884Z Start tracking orphan processes.
+2026-07-31T09:41:06.5568532Z ##[section]Finishing: Initialize job
+2026-07-31T09:41:06.5659609Z ##[section]Async Command Start: DetectDockerContainer
+2026-07-31T09:41:06.5660858Z ##[section]Async Command End: DetectDockerContainer
+2026-07-31T09:41:06.5661973Z ##[section]Async Command Start: DetectDockerContainer
+2026-07-31T09:41:06.5662147Z ##[section]Async Command End: DetectDockerContainer
+2026-07-31T09:41:06.5837997Z ##[section]Starting: AzureKeyVault
+2026-07-31T09:41:06.5955007Z ==============================================================================
+2026-07-31T09:41:06.5956282Z Task         : Azure Key Vault
+2026-07-31T09:41:06.5956983Z Description  : Download Azure Key Vault secrets
+2026-07-31T09:41:06.5957122Z Version      : 2.276.1
+2026-07-31T09:41:06.5957620Z Author       : Microsoft Corporation
+2026-07-31T09:41:06.5958132Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/deploy/azure-key-vault
+2026-07-31T09:41:06.5958246Z ==============================================================================
+2026-07-31T09:41:06.8175320Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-07-31T09:41:07.7920673Z ##[section]Finishing: AzureKeyVault
+2026-07-31T09:41:07.7997661Z ##[section]Starting: Checkout dummy@icm to s
+2026-07-31T09:41:07.8013835Z ==============================================================================
+2026-07-31T09:41:07.8014060Z Task         : Get sources
+2026-07-31T09:41:07.8014174Z Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+2026-07-31T09:41:07.8014347Z Version      : 1.0.0
+2026-07-31T09:41:07.8014448Z Author       : Microsoft
+2026-07-31T09:41:07.8015292Z Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+2026-07-31T09:41:07.8015486Z ==============================================================================
+2026-07-31T09:41:08.2683439Z Syncing repository: dummy (Git)
+2026-07-31T09:41:08.3321084Z Prepending Path environment variable with directory containing 'git.exe'.
+2026-07-31T09:41:08.3356639Z ##[command]git version
+2026-07-31T09:41:08.4233677Z git version 2.54.0.windows.1
+2026-07-31T09:41:08.4268273Z ##[command]git lfs version
+2026-07-31T09:41:08.6089781Z git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)
+2026-07-31T09:41:08.6291148Z ##[command]git init "D:\a\1\s"
+2026-07-31T09:41:08.7042432Z Initialized empty Git repository in D:/a/1/s/.git/
+2026-07-31T09:41:08.7173622Z ##[command]git remote add origin https://KohithFS@dev.azure.com/KohithFS/test/_git/dummy
+2026-07-31T09:41:08.7914386Z ##[command]git sparse-checkout disable
+2026-07-31T09:41:08.8646678Z ##[command]git config gc.auto 0
+2026-07-31T09:41:08.9066278Z ##[command]git config core.longpaths true
+2026-07-31T09:41:08.9526456Z ##[command]git config --get-all http.https://KohithFS@dev.azure.com/KohithFS/test/_git/dummy.extraheader
+2026-07-31T09:41:08.9968846Z ##[command]git config --get-all http.extraheader
+2026-07-31T09:41:09.0412389Z ##[command]git config --get-regexp .*extraheader
+2026-07-31T09:41:09.0856446Z ##[command]git config --get-all http.proxy
+2026-07-31T09:41:09.1291901Z ##[command]git config http.version HTTP/1.1
+2026-07-31T09:41:09.1735895Z ##[command]git config --get-all remote.origin.promisor
+2026-07-31T09:41:09.2417960Z ##[command]git config --get-all remote.origin.partialclonefilter
+2026-07-31T09:41:09.3208564Z ##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +09adbac4695ee97157977993385e63ee58f6c26f:refs/remotes/origin/09adbac4695ee97157977993385e63ee58f6c26f
+2026-07-31T09:41:10.3647633Z remote: Azure Repos        
+2026-07-31T09:41:10.8065395Z remote: 
+2026-07-31T09:41:10.8066197Z remote: Found 248 objects to send. (429 ms)        
+2026-07-31T09:41:11.3236986Z Receiving objects:   0% (1/248)
+2026-07-31T09:41:11.3237847Z Receiving objects:   1% (3/248)
+2026-07-31T09:41:11.3238512Z Receiving objects:   2% (5/248)
+2026-07-31T09:41:11.3239153Z Receiving objects:   3% (8/248)
+2026-07-31T09:41:11.3239903Z Receiving objects:   4% (10/248)
+2026-07-31T09:41:11.3243933Z Receiving objects:   5% (13/248)
+2026-07-31T09:41:11.3244522Z Receiving objects:   6% (15/248)
+2026-07-31T09:41:11.3244977Z Receiving objects:   7% (18/248)
+2026-07-31T09:41:11.3245420Z Receiving objects:   8% (20/248)
+2026-07-31T09:41:11.3245874Z Receiving objects:   9% (23/248)
+2026-07-31T09:41:11.3246312Z Receiving objects:  10% (25/248)
+2026-07-31T09:41:11.3246956Z Receiving objects:  11% (28/248)
+2026-07-31T09:41:11.3404875Z Receiving objects:  12% (30/248)
+2026-07-31T09:41:11.3405234Z Receiving objects:  13% (33/248)
+2026-07-31T09:41:11.3405731Z Receiving objects:  14% (35/248)
+2026-07-31T09:41:11.3406168Z Receiving objects:  15% (38/248)
+2026-07-31T09:41:11.3406635Z Receiving objects:  16% (40/248)
+2026-07-31T09:41:11.3671230Z Receiving objects:  17% (43/248)
+2026-07-31T09:41:11.3684470Z Receiving objects:  18% (45/248)
+2026-07-31T09:41:11.3689850Z Receiving objects:  19% (48/248)
+2026-07-31T09:41:11.3983367Z Receiving objects:  20% (50/248)
+2026-07-31T09:41:11.3998267Z Receiving objects:  21% (53/248)
+2026-07-31T09:41:11.4010766Z Receiving objects:  22% (55/248)
+2026-07-31T09:41:11.4015442Z Receiving objects:  23% (58/248)
+2026-07-31T09:41:11.4028561Z Receiving objects:  24% (60/248)
+2026-07-31T09:41:11.4035946Z Receiving objects:  25% (62/248)
+2026-07-31T09:41:11.4060420Z Receiving objects:  26% (65/248)
+2026-07-31T09:41:11.4422212Z Receiving objects:  27% (67/248)
+2026-07-31T09:41:11.4423070Z Receiving objects:  28% (70/248)
+2026-07-31T09:41:11.4423561Z Receiving objects:  29% (72/248)
+2026-07-31T09:41:11.4424013Z Receiving objects:  30% (75/248)
+2026-07-31T09:41:11.4424433Z Receiving objects:  31% (77/248)
+2026-07-31T09:41:11.4424852Z Receiving objects:  32% (80/248)
+2026-07-31T09:41:11.4425270Z Receiving objects:  33% (82/248)
+2026-07-31T09:41:11.4425767Z Receiving objects:  34% (85/248)
+2026-07-31T09:41:11.4717693Z Receiving objects:  35% (87/248)
+2026-07-31T09:41:11.4718277Z Receiving objects:  36% (90/248)
+2026-07-31T09:41:11.4718888Z Receiving objects:  37% (92/248)
+2026-07-31T09:41:11.4719381Z Receiving objects:  38% (95/248)
+2026-07-31T09:41:11.4719840Z Receiving objects:  39% (97/248)
+2026-07-31T09:41:11.4720307Z Receiving objects:  40% (100/248)
+2026-07-31T09:41:11.4722426Z Receiving objects:  41% (102/248)
+2026-07-31T09:41:11.4749704Z Receiving objects:  42% (105/248)
+2026-07-31T09:41:11.4752888Z Receiving objects:  43% (107/248)
+2026-07-31T09:41:11.4753340Z Receiving objects:  44% (110/248)
+2026-07-31T09:41:11.4763866Z Receiving objects:  45% (112/248)
+2026-07-31T09:41:11.4766287Z Receiving objects:  46% (115/248)
+2026-07-31T09:41:11.4767239Z Receiving objects:  47% (117/248)
+2026-07-31T09:41:11.4767706Z Receiving objects:  48% (120/248)
+2026-07-31T09:41:11.4768201Z Receiving objects:  49% (122/248)
+2026-07-31T09:41:11.4770605Z Receiving objects:  50% (124/248)
+2026-07-31T09:41:11.4771089Z Receiving objects:  51% (127/248)
+2026-07-31T09:41:11.4771506Z Receiving objects:  52% (129/248)
+2026-07-31T09:41:11.4771918Z Receiving objects:  53% (132/248)
+2026-07-31T09:41:11.4819311Z Receiving objects:  54% (134/248)
+2026-07-31T09:41:11.4833514Z Receiving objects:  55% (137/248)
+2026-07-31T09:41:11.4852909Z Receiving objects:  56% (139/248)
+2026-07-31T09:41:11.4857318Z Receiving objects:  57% (142/248)
+2026-07-31T09:41:11.4860018Z Receiving objects:  58% (144/248)
+2026-07-31T09:41:11.4863370Z Receiving objects:  59% (147/248)
+2026-07-31T09:41:11.4874822Z Receiving objects:  60% (149/248)
+2026-07-31T09:41:11.4879331Z Receiving objects:  61% (152/248)
+2026-07-31T09:41:11.4879784Z Receiving objects:  62% (154/248)
+2026-07-31T09:41:11.4884786Z Receiving objects:  63% (157/248)
+2026-07-31T09:41:11.4908786Z Receiving objects:  64% (159/248)
+2026-07-31T09:41:11.4910966Z Receiving objects:  65% (162/248)
+2026-07-31T09:41:11.4926285Z Receiving objects:  66% (164/248)
+2026-07-31T09:41:11.4961965Z Receiving objects:  67% (167/248)
+2026-07-31T09:41:11.4977749Z Receiving objects:  68% (169/248)
+2026-07-31T09:41:11.4998324Z Receiving objects:  69% (172/248)
+2026-07-31T09:41:11.5013500Z Receiving objects:  70% (174/248)
+2026-07-31T09:41:11.5019768Z Receiving objects:  71% (177/248)
+2026-07-31T09:41:11.5023363Z Receiving objects:  72% (179/248)
+2026-07-31T09:41:11.5033303Z Receiving objects:  73% (182/248)
+2026-07-31T09:41:11.5041483Z Receiving objects:  74% (184/248)
+2026-07-31T09:41:11.5095857Z Receiving objects:  75% (186/248)
+2026-07-31T09:41:11.5117390Z Receiving objects:  76% (189/248)
+2026-07-31T09:41:11.5124278Z Receiving objects:  77% (191/248)
+2026-07-31T09:41:11.5124880Z Receiving objects:  78% (194/248)
+2026-07-31T09:41:11.5127847Z Receiving objects:  79% (196/248)
+2026-07-31T09:41:11.5128815Z Receiving objects:  80% (199/248)
+2026-07-31T09:41:11.5129386Z Receiving objects:  81% (201/248)
+2026-07-31T09:41:11.5129912Z Receiving objects:  82% (204/248)
+2026-07-31T09:41:11.5130427Z Receiving objects:  83% (206/248)
+2026-07-31T09:41:11.5131195Z Receiving objects:  84% (209/248)
+2026-07-31T09:41:11.5131701Z Receiving objects:  85% (211/248)
+2026-07-31T09:41:11.5132789Z Receiving objects:  86% (214/248)
+2026-07-31T09:41:11.5136065Z Receiving objects:  87% (216/248)
+2026-07-31T09:41:11.5137109Z Receiving objects:  88% (219/248)
+2026-07-31T09:41:11.5137717Z Receiving objects:  89% (221/248)
+2026-07-31T09:41:11.5138852Z Receiving objects:  90% (224/248)
+2026-07-31T09:41:11.5139719Z Receiving objects:  91% (226/248)
+2026-07-31T09:41:11.5140272Z Receiving objects:  92% (229/248)
+2026-07-31T09:41:11.5140526Z Receiving objects:  93% (231/248)
+2026-07-31T09:41:11.5140784Z Receiving objects:  94% (234/248)
+2026-07-31T09:41:11.5141052Z Receiving objects:  95% (236/248)
+2026-07-31T09:41:11.5141305Z Receiving objects:  96% (239/248)
+2026-07-31T09:41:11.5142085Z Receiving objects:  97% (241/248)
+2026-07-31T09:41:11.5142361Z Receiving objects:  98% (244/248)
+2026-07-31T09:41:11.5142625Z Receiving objects:  99% (246/248)
+2026-07-31T09:41:11.5142890Z Receiving objects: 100% (248/248)
+2026-07-31T09:41:11.5143430Z Receiving objects: 100% (248/248), 2.96 MiB | 15.54 MiB/s, done.
+2026-07-31T09:41:11.5177310Z Resolving deltas:   0% (0/37)
+2026-07-31T09:41:11.5177787Z Resolving deltas:   2% (1/37)
+2026-07-31T09:41:11.5178177Z Resolving deltas:   5% (2/37)
+2026-07-31T09:41:11.5178569Z Resolving deltas:   8% (3/37)
+2026-07-31T09:41:11.5178953Z Resolving deltas:  10% (4/37)
+2026-07-31T09:41:11.5179596Z Resolving deltas:  13% (5/37)
+2026-07-31T09:41:11.5294577Z Resolving deltas:  16% (6/37)
+2026-07-31T09:41:11.5295443Z Resolving deltas:  18% (7/37)
+2026-07-31T09:41:11.5315566Z Resolving deltas:  21% (8/37)
+2026-07-31T09:41:11.5316375Z Resolving deltas:  24% (9/37)
+2026-07-31T09:41:11.5317010Z Resolving deltas:  27% (10/37)
+2026-07-31T09:41:11.5317630Z Resolving deltas:  29% (11/37)
+2026-07-31T09:41:11.5318404Z Resolving deltas:  32% (12/37)
+2026-07-31T09:41:11.5319099Z Resolving deltas:  35% (13/37)
+2026-07-31T09:41:11.5334421Z Resolving deltas:  37% (14/37)
+2026-07-31T09:41:11.5335177Z Resolving deltas:  40% (15/37)
+2026-07-31T09:41:11.5335790Z Resolving deltas:  43% (16/37)
+2026-07-31T09:41:11.5336426Z Resolving deltas:  45% (17/37)
+2026-07-31T09:41:11.5336957Z Resolving deltas:  48% (18/37)
+2026-07-31T09:41:11.5337409Z Resolving deltas:  51% (19/37)
+2026-07-31T09:41:11.5337836Z Resolving deltas:  54% (20/37)
+2026-07-31T09:41:11.5338553Z Resolving deltas:  56% (21/37)
+2026-07-31T09:41:11.5339035Z Resolving deltas:  59% (22/37)
+2026-07-31T09:41:11.5339516Z Resolving deltas:  62% (23/37)
+2026-07-31T09:41:11.5340022Z Resolving deltas:  64% (24/37)
+2026-07-31T09:41:11.5340476Z Resolving deltas:  67% (25/37)
+2026-07-31T09:41:11.5401337Z Resolving deltas:  70% (26/37)
+2026-07-31T09:41:11.5414998Z Resolving deltas:  72% (27/37)
+2026-07-31T09:41:11.5441486Z Resolving deltas:  75% (28/37)
+2026-07-31T09:41:11.5444110Z Resolving deltas:  78% (29/37)
+2026-07-31T09:41:11.5450201Z Resolving deltas:  81% (30/37)
+2026-07-31T09:41:11.5456645Z Resolving deltas:  83% (31/37)
+2026-07-31T09:41:11.5458779Z Resolving deltas:  86% (32/37)
+2026-07-31T09:41:11.5461741Z Resolving deltas:  89% (33/37)
+2026-07-31T09:41:11.5463364Z Resolving deltas:  91% (34/37)
+2026-07-31T09:41:11.5464460Z Resolving deltas:  94% (35/37)
+2026-07-31T09:41:11.5465459Z Resolving deltas:  97% (36/37)
+2026-07-31T09:41:11.5466538Z Resolving deltas: 100% (37/37)
+2026-07-31T09:41:11.5467631Z Resolving deltas: 100% (37/37), done.
+2026-07-31T09:41:11.6143030Z From https://dev.azure.com/KohithFS/test/_git/dummy
+2026-07-31T09:41:11.6144409Z  * [new ref]         09adbac4695ee97157977993385e63ee58f6c26f -> origin/09adbac4695ee97157977993385e63ee58f6c26f
+2026-07-31T09:41:11.6145409Z  * [new tag]         20241225.5    -> 20241225.5
+2026-07-31T09:41:11.6146195Z  * [new tag]         20250506.2    -> 20250506.2
+2026-07-31T09:41:11.6147020Z  * [new tag]         v123456       -> v123456
+2026-07-31T09:41:11.6148020Z  * [new tag]         vb12345       -> vb12345
+2026-07-31T09:41:11.6150881Z  * [new tag]         vb123457689ui -> vb123457689ui
+2026-07-31T09:41:11.6152031Z  * [new tag]         vb12wqrdsfh   -> vb12wqrdsfh
+2026-07-31T09:41:11.6525881Z ##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +09adbac4695ee97157977993385e63ee58f6c26f
+2026-07-31T09:41:12.8973529Z remote: Azure Repos        
+2026-07-31T09:41:12.9429618Z remote: 
+2026-07-31T09:41:12.9430336Z remote: Found 0 objects to send. (46 ms)        
+2026-07-31T09:41:12.9938687Z From https://dev.azure.com/KohithFS/test/_git/dummy
+2026-07-31T09:41:12.9939576Z  * branch            09adbac4695ee97157977993385e63ee58f6c26f -> FETCH_HEAD
+2026-07-31T09:41:13.0322793Z ##[command]git checkout --progress --force refs/remotes/origin/09adbac4695ee97157977993385e63ee58f6c26f
+2026-07-31T09:41:13.0768071Z Note: switching to 'refs/remotes/origin/09adbac4695ee97157977993385e63ee58f6c26f'.
+2026-07-31T09:41:13.0768861Z 
+2026-07-31T09:41:13.0770169Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-07-31T09:41:13.0771045Z changes and commit them, and you can discard any commits you make in this
+2026-07-31T09:41:13.0771888Z state without impacting any branches by switching back to a branch.
+2026-07-31T09:41:13.0772497Z 
+2026-07-31T09:41:13.0773394Z If you want to create a new branch to retain commits you create, you may
+2026-07-31T09:41:13.0774139Z do so (now or later) by using -c with the switch command. Example:
+2026-07-31T09:41:13.0774531Z 
+2026-07-31T09:41:13.0775035Z   git switch -c <new-branch-name>
+2026-07-31T09:41:13.0775400Z 
+2026-07-31T09:41:13.0775899Z Or undo this operation with:
+2026-07-31T09:41:13.0776308Z 
+2026-07-31T09:41:13.0776780Z   git switch -
+2026-07-31T09:41:13.0777119Z 
+2026-07-31T09:41:13.0777631Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-07-31T09:41:13.0778026Z 
+2026-07-31T09:41:13.0778570Z HEAD is now at 09adbac Update 724843709.yaml for Azure Pipelines
+2026-07-31T09:41:13.0984961Z ##[section]Finishing: Checkout dummy@icm to s
+2026-07-31T09:41:13.1108821Z ##[section]Starting: Secure Supply Chain Analysis (auto-injected by policy)
+2026-07-31T09:41:13.1115946Z ==============================================================================
+2026-07-31T09:41:13.1116047Z Task         : Secure Supply Chain Analysis
+2026-07-31T09:41:13.1116118Z Description  : A task to scan for vulnerabilities in your software supply chain. Formerly "NuGet Security Analysis".
+2026-07-31T09:41:13.1116230Z Version      : 0.2.218
+2026-07-31T09:41:13.1116288Z Author       : Microsoft Corporation
+2026-07-31T09:41:13.1116358Z Help         : See https://aka.ms/sscatask for more information.
+2026-07-31T09:41:13.1116432Z ==============================================================================
+2026-07-31T09:41:13.1863579Z [Host] Selected Node version: Node20 (Strategy: Node20Strategy)
+2026-07-31T09:41:13.7904784Z Telemetry ID: 991d1b55-94a9-410d-92ba-de96d7e9ba8f
+2026-07-31T09:41:13.7930610Z For more information please visit: https://aka.ms/sscatask
+2026-07-31T09:41:14.7618249Z Scanning repository contents at source path: D:\a\1\s
+2026-07-31T09:41:14.7618793Z > Starting Multifeed Nuget Security Analysis:
+2026-07-31T09:41:14.7957176Z > Starting Multifeed Corext Analysis:
+2026-07-31T09:41:14.8305291Z > Starting Multifeed Python Security Analysis:
+2026-07-31T09:41:14.8811408Z > Starting CFS NuGet Analysis:
+2026-07-31T09:41:15.0606774Z > Starting CFS NPM Analysis:
+2026-07-31T09:41:15.2375971Z > Starting CFS Maven Analysis:
+2026-07-31T09:41:15.2827630Z > Starting CFS Cargo Analysis:
+2026-07-31T09:41:15.3760009Z > Starting CFS CoreXT Analysis:
+2026-07-31T09:41:15.4282107Z > Starting CFS CDPx Analysis:
+2026-07-31T09:41:15.4746409Z > Starting DockerFile Analysis:
+2026-07-31T09:41:15.5204661Z > Starting Kubernetes Deployment File Analysis:
+2026-07-31T09:41:15.5917249Z > Starting Helm Charts Analysis:
+2026-07-31T09:41:15.6377696Z > Starting Pipeline Configuration Security Analysis:
+2026-07-31T09:41:17.2307831Z ##[section]Finishing: Secure Supply Chain Analysis (auto-injected by policy)
+2026-07-31T09:41:17.2337513Z ##[section]Starting: Agent Pool Validation
+2026-07-31T09:41:17.2343436Z ==============================================================================
+2026-07-31T09:41:17.2343819Z Task         : 1ES Hosted Pool Validation
+2026-07-31T09:41:17.2343896Z Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+2026-07-31T09:41:17.2343987Z Version      : 1.0.31827999
+2026-07-31T09:41:17.2344063Z Author       : 1ES Resource Management
+2026-07-31T09:41:17.2344131Z Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+2026-07-31T09:41:17.2344298Z ==============================================================================
+2026-07-31T09:41:17.2855431Z [Host] Selected Node version: Node20 (Strategy: Node20Strategy)
+2026-07-31T09:41:18.8682953Z ##[section]Finishing: Agent Pool Validation
+2026-07-31T09:41:18.8712190Z ##[section]Starting: Microsoft Defender for DevOps Container Mapping Start
+2026-07-31T09:41:18.8718596Z ==============================================================================
+2026-07-31T09:41:18.8718692Z Task         : Microsoft Security DevOps
+2026-07-31T09:41:18.8718765Z Description  : Run the Microsoft Security DevOps CLI for static analysis.
+2026-07-31T09:41:18.8718848Z Version      : 1.18.2
+2026-07-31T09:41:18.8718910Z Author       : Microsoft Corporation
+2026-07-31T09:41:18.8718998Z Help         : Runs the [Microsoft Security DevOps CLI](https://aka.ms/msdo-nuget) for security analysis. Effective September 20th 2023, the Secret Scanning option (CredScan) within Microsoft Security DevOps (MSDO) Extension for Azure DevOps is deprecated. MSDO Secret Scanning is replaced by the [Configure GitHub Advanced Security for Azure DevOps features](https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features#set-up-secret-scanning) offering.
+2026-07-31T09:41:18.8719295Z ==============================================================================
+2026-07-31T09:41:18.9185462Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-07-31T09:41:19.1124795Z ##[group]This task was injected as part of Microsoft Defender for DevOps enablement- https://go.microsoft.com/fwlink/?linkid=2231419
+2026-07-31T09:41:19.1125617Z ##[section]:::::
+2026-07-31T09:41:19.1137436Z ##[endgroup]
+2026-07-31T09:41:19.1242573Z ##[section]Finishing: Microsoft Defender for DevOps Container Mapping Start
+2026-07-31T09:41:19.1271882Z ##[section]Starting: SqlAzureDacpacDeployment
+2026-07-31T09:41:19.1280185Z ==============================================================================
+2026-07-31T09:41:19.1280285Z Task         : Azure SQL Database deployment
+2026-07-31T09:41:19.1280369Z Description  : Deploy an Azure SQL Database using DACPAC or run scripts using SQLCMD
+2026-07-31T09:41:19.1280459Z Version      : 1.276.3
+2026-07-31T09:41:19.1280524Z Author       : Microsoft Corporation
+2026-07-31T09:41:19.1280588Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/deploy/sql-azure-dacpac-deployment
+2026-07-31T09:41:19.1280691Z ==============================================================================
+2026-07-31T09:41:23.5470287Z Added TLS 1.2 in session.
+2026-07-31T09:41:24.1209849Z ##[error]Cannot bind argument to parameter 'connectedServiceName' because it is an empty string. Check out how to troubleshoot failures at https://aka.ms/sqlazuredeployreadme#troubleshooting-
+2026-07-31T09:41:24.1752884Z ##[section]Finishing: SqlAzureDacpacDeployment
+2026-07-31T09:41:24.1783638Z ##[section]Starting: AzureKeyVault
+2026-07-31T09:41:24.1790390Z ==============================================================================
+2026-07-31T09:41:24.1790732Z Task         : Azure Key Vault
+2026-07-31T09:41:24.1790791Z Description  : Download Azure Key Vault secrets
+2026-07-31T09:41:24.1790871Z Version      : 2.276.1
+2026-07-31T09:41:24.1790937Z Author       : Microsoft Corporation
+2026-07-31T09:41:24.1791008Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/deploy/azure-key-vault
+2026-07-31T09:41:24.1791096Z ==============================================================================
+2026-07-31T09:41:24.2353967Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-07-31T09:41:24.8055064Z SubscriptionId: 2019bf94-f7a4-4895-aba7-390ae413e874.
+2026-07-31T09:41:24.8101444Z Key vault name: barcakeyvault.
+2026-07-31T09:41:24.8191917Z Downloading secrets using: https://barcakeyvault.vault.azure.net/secrets?maxresults=25&api-version=2016-10-01.
+2026-07-31T09:41:24.8279783Z (node:7864) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-07-31T09:41:24.8287612Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-07-31T09:41:28.4446421Z ##[error]Get secrets failed. Error: Connection is not an approved private link and caller was ignored because bypass is not set to 'AzureServices' and PublicNetworkAccess is set to 'Disabled'. 
+Vault: barcakeyvault;location=eastus. The specified Azure service connection needs to have Get, List secret management permissions on the selected key vault. To set these permissions, download the ProvisionKeyVaultPermissions.ps1 script from build/release logs and execute it, or set them from the Azure portal..
+2026-07-31T09:41:28.4450571Z Uploading D:\a\1\ProvisionKeyVaultPermissions.ps1 as attachment
+2026-07-31T09:41:28.4587380Z ##[section]Finishing: AzureKeyVault
+2026-07-31T09:41:28.4627693Z Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+2026-07-31T09:41:28.4653209Z ##[section]Starting: Microsoft Defender for DevOps Container Mapping End
+2026-07-31T09:41:28.4659638Z ==============================================================================
+2026-07-31T09:41:28.4659736Z Task         : Microsoft Security DevOps
+2026-07-31T09:41:28.4659809Z Description  : Run the Microsoft Security DevOps CLI for static analysis.
+2026-07-31T09:41:28.4659895Z Version      : 1.18.2
+2026-07-31T09:41:28.4659960Z Author       : Microsoft Corporation
+2026-07-31T09:41:28.4660049Z Help         : Runs the [Microsoft Security DevOps CLI](https://aka.ms/msdo-nuget) for security analysis. Effective September 20th 2023, the Secret Scanning option (CredScan) within Microsoft Security DevOps (MSDO) Extension for Azure DevOps is deprecated. MSDO Secret Scanning is replaced by the [Configure GitHub Advanced Security for Azure DevOps features](https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features#set-up-secret-scanning) offering.
+2026-07-31T09:41:28.4660351Z ==============================================================================
+2026-07-31T09:41:28.5176549Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-07-31T09:41:28.6854803Z ##[group]This task was injected as part of Microsoft Defender for DevOps enablement- https://go.microsoft.com/fwlink/?linkid=2231419
+2026-07-31T09:41:28.6855514Z ##[section]:::::
+2026-07-31T09:41:30.4856050Z Error in Container Mapping: Error: Unable to fetch Docker events: [command]C:\Windows\system32\docker.exe events --since 2026-07-31T09:41:19.112Z --until 2026-07-31T09:41:28.738Z --filter event=push --filter type=image --format ID={{.ID}}
+2026-07-31T09:41:30.4856758Z Error parsing format: template: :1:5: executing "" at <.ID>: can't evaluate field ID in type *events.Message
+2026-07-31T09:41:30.4857168Z 
+2026-07-31T09:41:30.4857562Z Error executing command with EC=-1: Error: The process 'C:\Windows\system32\docker.exe' failed with exit code 64
+2026-07-31T09:41:30.4858323Z ##[endgroup]
+2026-07-31T09:41:30.6488576Z ##[section]Finishing: Microsoft Defender for DevOps Container Mapping End
+2026-07-31T09:41:30.6524670Z ##[section]Starting: Checkout dummy@icm to s
+2026-07-31T09:41:30.6529396Z ==============================================================================
+2026-07-31T09:41:30.6529503Z Task         : Get sources
+2026-07-31T09:41:30.6529570Z Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+2026-07-31T09:41:30.6529662Z Version      : 1.0.0
+2026-07-31T09:41:30.6529724Z Author       : Microsoft
+2026-07-31T09:41:30.6529782Z Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+2026-07-31T09:41:30.6529873Z ==============================================================================
+2026-07-31T09:41:30.9789881Z Cleaning any cached credential from repository: dummy (Git)
+2026-07-31T09:41:30.9811541Z ##[section]Finishing: Checkout dummy@icm to s
+2026-07-31T09:41:30.9841822Z ##[section]Starting: Finalize Job
+2026-07-31T09:41:30.9855016Z Cleaning up task key
+2026-07-31T09:41:30.9855850Z Start cleaning up orphan processes.
+2026-07-31T09:41:30.9939813Z ##[section]Finishing: Finalize Job
+2026-07-31T09:41:30.9966818Z ##[section]Finishing: Samiksha tasks test

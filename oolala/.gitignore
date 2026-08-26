@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+output/
+.ado_voice_copilot/
+tests/.runtime/
+.streamlit/secrets.toml
+models/piper/*.onnx
+models/piper/*.onnx.json

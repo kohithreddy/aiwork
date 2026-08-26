@@ -1,0 +1,18 @@
+2026-07-31T09:41:24.1783626Z ##[section]Starting: AzureKeyVault
+2026-07-31T09:41:24.1790383Z ==============================================================================
+2026-07-31T09:41:24.1790729Z Task         : Azure Key Vault
+2026-07-31T09:41:24.1790789Z Description  : Download Azure Key Vault secrets
+2026-07-31T09:41:24.1790868Z Version      : 2.276.1
+2026-07-31T09:41:24.1790935Z Author       : Microsoft Corporation
+2026-07-31T09:41:24.1791005Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/deploy/azure-key-vault
+2026-07-31T09:41:24.1791094Z ==============================================================================
+2026-07-31T09:41:24.2353948Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-07-31T09:41:24.8055017Z SubscriptionId: 2019bf94-f7a4-4895-aba7-390ae413e874.
+2026-07-31T09:41:24.8101419Z Key vault name: barcakeyvault.
+2026-07-31T09:41:24.8191824Z Downloading secrets using: https://barcakeyvault.vault.azure.net/secrets?maxresults=25&api-version=2016-10-01.
+2026-07-31T09:41:24.8279756Z (node:7864) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-07-31T09:41:24.8287589Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-07-31T09:41:28.4446364Z ##[error]Get secrets failed. Error: Connection is not an approved private link and caller was ignored because bypass is not set to 'AzureServices' and PublicNetworkAccess is set to 'Disabled'. 
+Vault: barcakeyvault;location=eastus. The specified Azure service connection needs to have Get, List secret management permissions on the selected key vault. To set these permissions, download the ProvisionKeyVaultPermissions.ps1 script from build/release logs and execute it, or set them from the Azure portal..
+2026-07-31T09:41:28.4450558Z Uploading D:\a\1\ProvisionKeyVaultPermissions.ps1 as attachment
+2026-07-31T09:41:28.4587368Z ##[section]Finishing: AzureKeyVault

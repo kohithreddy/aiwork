@@ -1,0 +1,9 @@
+Template Parameters:
+Begin evaluating template '/724843709/repro/724843709.yaml'
+Finished evaluating template '/724843709/repro/724843709.yaml'
+Load Time: 00:00:00.1912645
+Estimated Memory: 9,330 bytes (Max: 41,943,040)
+Parser Event Count: 264 (Max: 20,000,000)
+Greatest Parser Depth: 9 (Max: 100)
+File Count: 1 (Max: 500)
+Greatest File Size: 2,432 (Max: 1,048,576)

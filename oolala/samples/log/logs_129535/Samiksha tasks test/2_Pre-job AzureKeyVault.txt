@@ -1,0 +1,10 @@
+2026-07-31T09:41:06.5837922Z ##[section]Starting: AzureKeyVault
+2026-07-31T09:41:06.5954963Z ==============================================================================
+2026-07-31T09:41:06.5956260Z Task         : Azure Key Vault
+2026-07-31T09:41:06.5956966Z Description  : Download Azure Key Vault secrets
+2026-07-31T09:41:06.5957118Z Version      : 2.276.1
+2026-07-31T09:41:06.5957611Z Author       : Microsoft Corporation
+2026-07-31T09:41:06.5958124Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/deploy/azure-key-vault
+2026-07-31T09:41:06.5958243Z ==============================================================================
+2026-07-31T09:41:06.8175252Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-07-31T09:41:07.7920609Z ##[section]Finishing: AzureKeyVault

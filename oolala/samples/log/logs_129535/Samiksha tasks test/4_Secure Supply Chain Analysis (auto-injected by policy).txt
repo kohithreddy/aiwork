@@ -1,0 +1,26 @@
+2026-07-31T09:41:13.1108745Z ##[section]Starting: Secure Supply Chain Analysis (auto-injected by policy)
+2026-07-31T09:41:13.1115939Z ==============================================================================
+2026-07-31T09:41:13.1116045Z Task         : Secure Supply Chain Analysis
+2026-07-31T09:41:13.1116115Z Description  : A task to scan for vulnerabilities in your software supply chain. Formerly "NuGet Security Analysis".
+2026-07-31T09:41:13.1116228Z Version      : 0.2.218
+2026-07-31T09:41:13.1116286Z Author       : Microsoft Corporation
+2026-07-31T09:41:13.1116356Z Help         : See https://aka.ms/sscatask for more information.
+2026-07-31T09:41:13.1116430Z ==============================================================================
+2026-07-31T09:41:13.1863555Z [Host] Selected Node version: Node20 (Strategy: Node20Strategy)
+2026-07-31T09:41:13.7904741Z Telemetry ID: 991d1b55-94a9-410d-92ba-de96d7e9ba8f
+2026-07-31T09:41:13.7930585Z For more information please visit: https://aka.ms/sscatask
+2026-07-31T09:41:14.7618143Z Scanning repository contents at source path: D:\a\1\s
+2026-07-31T09:41:14.7618788Z > Starting Multifeed Nuget Security Analysis:
+2026-07-31T09:41:14.7957147Z > Starting Multifeed Corext Analysis:
+2026-07-31T09:41:14.8305255Z > Starting Multifeed Python Security Analysis:
+2026-07-31T09:41:14.8811364Z > Starting CFS NuGet Analysis:
+2026-07-31T09:41:15.0606737Z > Starting CFS NPM Analysis:
+2026-07-31T09:41:15.2375930Z > Starting CFS Maven Analysis:
+2026-07-31T09:41:15.2827593Z > Starting CFS Cargo Analysis:
+2026-07-31T09:41:15.3759958Z > Starting CFS CoreXT Analysis:
+2026-07-31T09:41:15.4282064Z > Starting CFS CDPx Analysis:
+2026-07-31T09:41:15.4746371Z > Starting DockerFile Analysis:
+2026-07-31T09:41:15.5204624Z > Starting Kubernetes Deployment File Analysis:
+2026-07-31T09:41:15.5917209Z > Starting Helm Charts Analysis:
+2026-07-31T09:41:15.6377660Z > Starting Pipeline Configuration Security Analysis:
+2026-07-31T09:41:17.2307808Z ##[section]Finishing: Secure Supply Chain Analysis (auto-injected by policy)

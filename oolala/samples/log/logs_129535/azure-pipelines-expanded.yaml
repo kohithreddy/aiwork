@@ -1,0 +1,36 @@
+appendCommitMessageToRunName: false
+schedules:
+- cron: "40 9 * * *"
+  displayName: "Daily run at 3:05 PM IST"
+  branches:
+    include:
+    - 'refs/heads/icm'
+  always: true
+stages:
+- stage: Taskversions
+  displayName: "Task version validation"
+  jobs:
+  - job: Samiksha
+    displayName: "Samiksha tasks test"
+    pool:
+      vmImage: windows-latest
+    steps:
+    - task: SqlAzureDacpacDeployment@1
+      inputs:
+        AuthenticationType: 'server'
+        ServerName: 'njii'
+        DatabaseName: 'kjhgkh'
+        SqlUsername: 'hg'
+        SqlPassword: 'ghghgh'
+        deployType: 'DacpacTask'
+        DeploymentAction: 'Publish'
+        DacpacFile: 'mkoi'
+        IpDetectionMethod: 'AutoDetect'
+    - task: AzureKeyVault@2
+      inputs:
+        azureSubscription: 'ARM Non Prod'
+        KeyVaultName: 'barcakeyvault'
+        SecretsFilter: '*'
+        RunAsPreJob: false
+      condition: always()
+

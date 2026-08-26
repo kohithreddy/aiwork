@@ -1,0 +1,15 @@
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\bin\Debug\net10.0\AgentOrchestrator.Core.deps.json
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\bin\Debug\net10.0\AgentOrchestrator.Core.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\bin\Debug\net10.0\AgentOrchestrator.Core.pdb
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\bin\Debug\net10.0\AgentOrchestrator.Contracts.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\bin\Debug\net10.0\AgentOrchestrator.Contracts.pdb
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\AgentOrchestrator.Core.csproj.AssemblyReference.cache
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\AgentOrchestrator.Core.GeneratedMSBuildEditorConfig.editorconfig
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\AgentOrchestrator.Core.AssemblyInfoInputs.cache
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\AgentOrchestrator.Core.AssemblyInfo.cs
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\AgentOrchestrator.Core.csproj.CoreCompileInputs.cache
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\AgentOrc.6E1613FA.Up2Date
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\AgentOrchestrator.Core.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\refint\AgentOrchestrator.Core.dll
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\AgentOrchestrator.Core.pdb
+F:\agency\Agent Orchestrator\src\AgentOrchestrator.Core\obj\Debug\net10.0\ref\AgentOrchestrator.Core.dll

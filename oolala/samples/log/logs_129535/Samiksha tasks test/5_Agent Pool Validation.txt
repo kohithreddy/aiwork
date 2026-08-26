@@ -1,0 +1,10 @@
+2026-07-31T09:41:17.2337495Z ##[section]Starting: Agent Pool Validation
+2026-07-31T09:41:17.2343430Z ==============================================================================
+2026-07-31T09:41:17.2343815Z Task         : 1ES Hosted Pool Validation
+2026-07-31T09:41:17.2343894Z Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+2026-07-31T09:41:17.2343985Z Version      : 1.0.31827999
+2026-07-31T09:41:17.2344061Z Author       : 1ES Resource Management
+2026-07-31T09:41:17.2344128Z Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+2026-07-31T09:41:17.2344296Z ==============================================================================
+2026-07-31T09:41:17.2855416Z [Host] Selected Node version: Node20 (Strategy: Node20Strategy)
+2026-07-31T09:41:18.8682890Z ##[section]Finishing: Agent Pool Validation

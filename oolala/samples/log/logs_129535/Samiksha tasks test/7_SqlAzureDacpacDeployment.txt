@@ -1,0 +1,11 @@
+2026-07-31T09:41:19.1271868Z ##[section]Starting: SqlAzureDacpacDeployment
+2026-07-31T09:41:19.1280177Z ==============================================================================
+2026-07-31T09:41:19.1280283Z Task         : Azure SQL Database deployment
+2026-07-31T09:41:19.1280367Z Description  : Deploy an Azure SQL Database using DACPAC or run scripts using SQLCMD
+2026-07-31T09:41:19.1280457Z Version      : 1.276.3
+2026-07-31T09:41:19.1280522Z Author       : Microsoft Corporation
+2026-07-31T09:41:19.1280585Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/deploy/sql-azure-dacpac-deployment
+2026-07-31T09:41:19.1280688Z ==============================================================================
+2026-07-31T09:41:23.5470249Z Added TLS 1.2 in session.
+2026-07-31T09:41:24.1209814Z ##[error]Cannot bind argument to parameter 'connectedServiceName' because it is an empty string. Check out how to troubleshoot failures at https://aka.ms/sqlazuredeployreadme#troubleshooting-
+2026-07-31T09:41:24.1752822Z ##[section]Finishing: SqlAzureDacpacDeployment

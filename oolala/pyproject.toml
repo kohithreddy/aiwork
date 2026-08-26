@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ado-voice-copilot"
+version = "0.1.0"
+description = "Local-first voice and log copilot for Azure DevOps support engineers"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "ADO Voice Copilot contributors" }]
+dependencies = [
+  "pydantic>=2.7,<3",
+  "PyYAML>=6.0.2,<7",
+  "streamlit>=1.39,<2",
+  "numpy>=1.26,<3",
+  "sounddevice>=0.5,<1",
+  "openai>=1.68,<3",
+  "piper-tts>=1.6,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10"]
+azure-speech = ["azure-cognitiveservices-speech>=1.40,<2"]
+
+[project.scripts]
+ado-voice-copilot = "ado_voice_copilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ado_voice_copilot = ["original_dashboard.cpython-314.pyc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["ado_voice_copilot"]

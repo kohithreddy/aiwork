@@ -1,0 +1,206 @@
+2026-07-31T09:41:07.7997622Z ##[section]Starting: Checkout dummy@icm to s
+2026-07-31T09:41:07.8013812Z ==============================================================================
+2026-07-31T09:41:07.8014053Z Task         : Get sources
+2026-07-31T09:41:07.8014168Z Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+2026-07-31T09:41:07.8014342Z Version      : 1.0.0
+2026-07-31T09:41:07.8014443Z Author       : Microsoft
+2026-07-31T09:41:07.8015271Z Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+2026-07-31T09:41:07.8015479Z ==============================================================================
+2026-07-31T09:41:08.2683390Z Syncing repository: dummy (Git)
+2026-07-31T09:41:08.3321032Z Prepending Path environment variable with directory containing 'git.exe'.
+2026-07-31T09:41:08.3356607Z ##[command]git version
+2026-07-31T09:41:08.4233620Z git version 2.54.0.windows.1
+2026-07-31T09:41:08.4268252Z ##[command]git lfs version
+2026-07-31T09:41:08.6089671Z git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)
+2026-07-31T09:41:08.6291109Z ##[command]git init "D:\a\1\s"
+2026-07-31T09:41:08.7042389Z Initialized empty Git repository in D:/a/1/s/.git/
+2026-07-31T09:41:08.7173587Z ##[command]git remote add origin https://KohithFS@dev.azure.com/KohithFS/test/_git/dummy
+2026-07-31T09:41:08.7914341Z ##[command]git sparse-checkout disable
+2026-07-31T09:41:08.8646636Z ##[command]git config gc.auto 0
+2026-07-31T09:41:08.9066238Z ##[command]git config core.longpaths true
+2026-07-31T09:41:08.9526406Z ##[command]git config --get-all http.https://KohithFS@dev.azure.com/KohithFS/test/_git/dummy.extraheader
+2026-07-31T09:41:08.9968806Z ##[command]git config --get-all http.extraheader
+2026-07-31T09:41:09.0412347Z ##[command]git config --get-regexp .*extraheader
+2026-07-31T09:41:09.0856404Z ##[command]git config --get-all http.proxy
+2026-07-31T09:41:09.1291863Z ##[command]git config http.version HTTP/1.1
+2026-07-31T09:41:09.1735839Z ##[command]git config --get-all remote.origin.promisor
+2026-07-31T09:41:09.2417916Z ##[command]git config --get-all remote.origin.partialclonefilter
+2026-07-31T09:41:09.3208497Z ##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +09adbac4695ee97157977993385e63ee58f6c26f:refs/remotes/origin/09adbac4695ee97157977993385e63ee58f6c26f
+2026-07-31T09:41:10.3647598Z remote: Azure Repos        
+2026-07-31T09:41:10.8065366Z remote: 
+2026-07-31T09:41:10.8066188Z remote: Found 248 objects to send. (429 ms)        
+2026-07-31T09:41:11.3236953Z Receiving objects:   0% (1/248)
+2026-07-31T09:41:11.3237834Z Receiving objects:   1% (3/248)
+2026-07-31T09:41:11.3238505Z Receiving objects:   2% (5/248)
+2026-07-31T09:41:11.3239144Z Receiving objects:   3% (8/248)
+2026-07-31T09:41:11.3239893Z Receiving objects:   4% (10/248)
+2026-07-31T09:41:11.3243921Z Receiving objects:   5% (13/248)
+2026-07-31T09:41:11.3244507Z Receiving objects:   6% (15/248)
+2026-07-31T09:41:11.3244973Z Receiving objects:   7% (18/248)
+2026-07-31T09:41:11.3245416Z Receiving objects:   8% (20/248)
+2026-07-31T09:41:11.3245870Z Receiving objects:   9% (23/248)
+2026-07-31T09:41:11.3246308Z Receiving objects:  10% (25/248)
+2026-07-31T09:41:11.3246950Z Receiving objects:  11% (28/248)
+2026-07-31T09:41:11.3404863Z Receiving objects:  12% (30/248)
+2026-07-31T09:41:11.3405230Z Receiving objects:  13% (33/248)
+2026-07-31T09:41:11.3405727Z Receiving objects:  14% (35/248)
+2026-07-31T09:41:11.3406164Z Receiving objects:  15% (38/248)
+2026-07-31T09:41:11.3406631Z Receiving objects:  16% (40/248)
+2026-07-31T09:41:11.3671217Z Receiving objects:  17% (43/248)
+2026-07-31T09:41:11.3684456Z Receiving objects:  18% (45/248)
+2026-07-31T09:41:11.3689839Z Receiving objects:  19% (48/248)
+2026-07-31T09:41:11.3983357Z Receiving objects:  20% (50/248)
+2026-07-31T09:41:11.3998252Z Receiving objects:  21% (53/248)
+2026-07-31T09:41:11.4008983Z Receiving objects:  22% (55/248)
+2026-07-31T09:41:11.4015431Z Receiving objects:  23% (58/248)
+2026-07-31T09:41:11.4028552Z Receiving objects:  24% (60/248)
+2026-07-31T09:41:11.4035936Z Receiving objects:  25% (62/248)
+2026-07-31T09:41:11.4060409Z Receiving objects:  26% (65/248)
+2026-07-31T09:41:11.4422198Z Receiving objects:  27% (67/248)
+2026-07-31T09:41:11.4423064Z Receiving objects:  28% (70/248)
+2026-07-31T09:41:11.4423543Z Receiving objects:  29% (72/248)
+2026-07-31T09:41:11.4424010Z Receiving objects:  30% (75/248)
+2026-07-31T09:41:11.4424429Z Receiving objects:  31% (77/248)
+2026-07-31T09:41:11.4424848Z Receiving objects:  32% (80/248)
+2026-07-31T09:41:11.4425266Z Receiving objects:  33% (82/248)
+2026-07-31T09:41:11.4425763Z Receiving objects:  34% (85/248)
+2026-07-31T09:41:11.4717681Z Receiving objects:  35% (87/248)
+2026-07-31T09:41:11.4718272Z Receiving objects:  36% (90/248)
+2026-07-31T09:41:11.4718883Z Receiving objects:  37% (92/248)
+2026-07-31T09:41:11.4719369Z Receiving objects:  38% (95/248)
+2026-07-31T09:41:11.4719826Z Receiving objects:  39% (97/248)
+2026-07-31T09:41:11.4720303Z Receiving objects:  40% (100/248)
+2026-07-31T09:41:11.4722417Z Receiving objects:  41% (102/248)
+2026-07-31T09:41:11.4749694Z Receiving objects:  42% (105/248)
+2026-07-31T09:41:11.4752879Z Receiving objects:  43% (107/248)
+2026-07-31T09:41:11.4753337Z Receiving objects:  44% (110/248)
+2026-07-31T09:41:11.4763854Z Receiving objects:  45% (112/248)
+2026-07-31T09:41:11.4766275Z Receiving objects:  46% (115/248)
+2026-07-31T09:41:11.4767232Z Receiving objects:  47% (117/248)
+2026-07-31T09:41:11.4767702Z Receiving objects:  48% (120/248)
+2026-07-31T09:41:11.4768194Z Receiving objects:  49% (122/248)
+2026-07-31T09:41:11.4770596Z Receiving objects:  50% (124/248)
+2026-07-31T09:41:11.4771086Z Receiving objects:  51% (127/248)
+2026-07-31T09:41:11.4771503Z Receiving objects:  52% (129/248)
+2026-07-31T09:41:11.4771914Z Receiving objects:  53% (132/248)
+2026-07-31T09:41:11.4819292Z Receiving objects:  54% (134/248)
+2026-07-31T09:41:11.4833504Z Receiving objects:  55% (137/248)
+2026-07-31T09:41:11.4852899Z Receiving objects:  56% (139/248)
+2026-07-31T09:41:11.4857308Z Receiving objects:  57% (142/248)
+2026-07-31T09:41:11.4860008Z Receiving objects:  58% (144/248)
+2026-07-31T09:41:11.4863359Z Receiving objects:  59% (147/248)
+2026-07-31T09:41:11.4874812Z Receiving objects:  60% (149/248)
+2026-07-31T09:41:11.4879321Z Receiving objects:  61% (152/248)
+2026-07-31T09:41:11.4879780Z Receiving objects:  62% (154/248)
+2026-07-31T09:41:11.4884776Z Receiving objects:  63% (157/248)
+2026-07-31T09:41:11.4908777Z Receiving objects:  64% (159/248)
+2026-07-31T09:41:11.4910955Z Receiving objects:  65% (162/248)
+2026-07-31T09:41:11.4926275Z Receiving objects:  66% (164/248)
+2026-07-31T09:41:11.4961956Z Receiving objects:  67% (167/248)
+2026-07-31T09:41:11.4977739Z Receiving objects:  68% (169/248)
+2026-07-31T09:41:11.4998312Z Receiving objects:  69% (172/248)
+2026-07-31T09:41:11.5013483Z Receiving objects:  70% (174/248)
+2026-07-31T09:41:11.5019756Z Receiving objects:  71% (177/248)
+2026-07-31T09:41:11.5023341Z Receiving objects:  72% (179/248)
+2026-07-31T09:41:11.5033293Z Receiving objects:  73% (182/248)
+2026-07-31T09:41:11.5041473Z Receiving objects:  74% (184/248)
+2026-07-31T09:41:11.5095846Z Receiving objects:  75% (186/248)
+2026-07-31T09:41:11.5117380Z Receiving objects:  76% (189/248)
+2026-07-31T09:41:11.5122040Z Receiving objects:  77% (191/248)
+2026-07-31T09:41:11.5124870Z Receiving objects:  78% (194/248)
+2026-07-31T09:41:11.5127836Z Receiving objects:  79% (196/248)
+2026-07-31T09:41:11.5128807Z Receiving objects:  80% (199/248)
+2026-07-31T09:41:11.5129381Z Receiving objects:  81% (201/248)
+2026-07-31T09:41:11.5129907Z Receiving objects:  82% (204/248)
+2026-07-31T09:41:11.5130423Z Receiving objects:  83% (206/248)
+2026-07-31T09:41:11.5131189Z Receiving objects:  84% (209/248)
+2026-07-31T09:41:11.5131695Z Receiving objects:  85% (211/248)
+2026-07-31T09:41:11.5132182Z Receiving objects:  86% (214/248)
+2026-07-31T09:41:11.5136055Z Receiving objects:  87% (216/248)
+2026-07-31T09:41:11.5137101Z Receiving objects:  88% (219/248)
+2026-07-31T09:41:11.5137712Z Receiving objects:  89% (221/248)
+2026-07-31T09:41:11.5138459Z Receiving objects:  90% (224/248)
+2026-07-31T09:41:11.5139711Z Receiving objects:  91% (226/248)
+2026-07-31T09:41:11.5140265Z Receiving objects:  92% (229/248)
+2026-07-31T09:41:11.5140522Z Receiving objects:  93% (231/248)
+2026-07-31T09:41:11.5140780Z Receiving objects:  94% (234/248)
+2026-07-31T09:41:11.5141048Z Receiving objects:  95% (236/248)
+2026-07-31T09:41:11.5141301Z Receiving objects:  96% (239/248)
+2026-07-31T09:41:11.5142077Z Receiving objects:  97% (241/248)
+2026-07-31T09:41:11.5142357Z Receiving objects:  98% (244/248)
+2026-07-31T09:41:11.5142621Z Receiving objects:  99% (246/248)
+2026-07-31T09:41:11.5142886Z Receiving objects: 100% (248/248)
+2026-07-31T09:41:11.5143424Z Receiving objects: 100% (248/248), 2.96 MiB | 15.54 MiB/s, done.
+2026-07-31T09:41:11.5177294Z Resolving deltas:   0% (0/37)
+2026-07-31T09:41:11.5177783Z Resolving deltas:   2% (1/37)
+2026-07-31T09:41:11.5178174Z Resolving deltas:   5% (2/37)
+2026-07-31T09:41:11.5178567Z Resolving deltas:   8% (3/37)
+2026-07-31T09:41:11.5178950Z Resolving deltas:  10% (4/37)
+2026-07-31T09:41:11.5179592Z Resolving deltas:  13% (5/37)
+2026-07-31T09:41:11.5294567Z Resolving deltas:  16% (6/37)
+2026-07-31T09:41:11.5295436Z Resolving deltas:  18% (7/37)
+2026-07-31T09:41:11.5315556Z Resolving deltas:  21% (8/37)
+2026-07-31T09:41:11.5316371Z Resolving deltas:  24% (9/37)
+2026-07-31T09:41:11.5316992Z Resolving deltas:  27% (10/37)
+2026-07-31T09:41:11.5317627Z Resolving deltas:  29% (11/37)
+2026-07-31T09:41:11.5318398Z Resolving deltas:  32% (12/37)
+2026-07-31T09:41:11.5319095Z Resolving deltas:  35% (13/37)
+2026-07-31T09:41:11.5334411Z Resolving deltas:  37% (14/37)
+2026-07-31T09:41:11.5335173Z Resolving deltas:  40% (15/37)
+2026-07-31T09:41:11.5335787Z Resolving deltas:  43% (16/37)
+2026-07-31T09:41:11.5336417Z Resolving deltas:  45% (17/37)
+2026-07-31T09:41:11.5336954Z Resolving deltas:  48% (18/37)
+2026-07-31T09:41:11.5337405Z Resolving deltas:  51% (19/37)
+2026-07-31T09:41:11.5337832Z Resolving deltas:  54% (20/37)
+2026-07-31T09:41:11.5338549Z Resolving deltas:  56% (21/37)
+2026-07-31T09:41:11.5339032Z Resolving deltas:  59% (22/37)
+2026-07-31T09:41:11.5339504Z Resolving deltas:  62% (23/37)
+2026-07-31T09:41:11.5340018Z Resolving deltas:  64% (24/37)
+2026-07-31T09:41:11.5340463Z Resolving deltas:  67% (25/37)
+2026-07-31T09:41:11.5401327Z Resolving deltas:  70% (26/37)
+2026-07-31T09:41:11.5414989Z Resolving deltas:  72% (27/37)
+2026-07-31T09:41:11.5441476Z Resolving deltas:  75% (28/37)
+2026-07-31T09:41:11.5444099Z Resolving deltas:  78% (29/37)
+2026-07-31T09:41:11.5450192Z Resolving deltas:  81% (30/37)
+2026-07-31T09:41:11.5456624Z Resolving deltas:  83% (31/37)
+2026-07-31T09:41:11.5458769Z Resolving deltas:  86% (32/37)
+2026-07-31T09:41:11.5461731Z Resolving deltas:  89% (33/37)
+2026-07-31T09:41:11.5463350Z Resolving deltas:  91% (34/37)
+2026-07-31T09:41:11.5464455Z Resolving deltas:  94% (35/37)
+2026-07-31T09:41:11.5465441Z Resolving deltas:  97% (36/37)
+2026-07-31T09:41:11.5466532Z Resolving deltas: 100% (37/37)
+2026-07-31T09:41:11.5467624Z Resolving deltas: 100% (37/37), done.
+2026-07-31T09:41:11.6142995Z From https://dev.azure.com/KohithFS/test/_git/dummy
+2026-07-31T09:41:11.6144398Z  * [new ref]         09adbac4695ee97157977993385e63ee58f6c26f -> origin/09adbac4695ee97157977993385e63ee58f6c26f
+2026-07-31T09:41:11.6145401Z  * [new tag]         20241225.5    -> 20241225.5
+2026-07-31T09:41:11.6146189Z  * [new tag]         20250506.2    -> 20250506.2
+2026-07-31T09:41:11.6147014Z  * [new tag]         v123456       -> v123456
+2026-07-31T09:41:11.6148011Z  * [new tag]         vb12345       -> vb12345
+2026-07-31T09:41:11.6150868Z  * [new tag]         vb123457689ui -> vb123457689ui
+2026-07-31T09:41:11.6152023Z  * [new tag]         vb12wqrdsfh   -> vb12wqrdsfh
+2026-07-31T09:41:11.6525632Z ##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +09adbac4695ee97157977993385e63ee58f6c26f
+2026-07-31T09:41:12.8973495Z remote: Azure Repos        
+2026-07-31T09:41:12.9429592Z remote: 
+2026-07-31T09:41:12.9430329Z remote: Found 0 objects to send. (46 ms)        
+2026-07-31T09:41:12.9938661Z From https://dev.azure.com/KohithFS/test/_git/dummy
+2026-07-31T09:41:12.9939570Z  * branch            09adbac4695ee97157977993385e63ee58f6c26f -> FETCH_HEAD
+2026-07-31T09:41:13.0322774Z ##[command]git checkout --progress --force refs/remotes/origin/09adbac4695ee97157977993385e63ee58f6c26f
+2026-07-31T09:41:13.0768035Z Note: switching to 'refs/remotes/origin/09adbac4695ee97157977993385e63ee58f6c26f'.
+2026-07-31T09:41:13.0768849Z 
+2026-07-31T09:41:13.0770160Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-07-31T09:41:13.0771025Z changes and commit them, and you can discard any commits you make in this
+2026-07-31T09:41:13.0771876Z state without impacting any branches by switching back to a branch.
+2026-07-31T09:41:13.0772488Z 
+2026-07-31T09:41:13.0773384Z If you want to create a new branch to retain commits you create, you may
+2026-07-31T09:41:13.0774130Z do so (now or later) by using -c with the switch command. Example:
+2026-07-31T09:41:13.0774523Z 
+2026-07-31T09:41:13.0775029Z   git switch -c <new-branch-name>
+2026-07-31T09:41:13.0775392Z 
+2026-07-31T09:41:13.0775894Z Or undo this operation with:
+2026-07-31T09:41:13.0776300Z 
+2026-07-31T09:41:13.0776774Z   git switch -
+2026-07-31T09:41:13.0777113Z 
+2026-07-31T09:41:13.0777625Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-07-31T09:41:13.0778018Z 
+2026-07-31T09:41:13.0778548Z HEAD is now at 09adbac Update 724843709.yaml for Azure Pipelines
+2026-07-31T09:41:13.0984953Z ##[section]Finishing: Checkout dummy@icm to s

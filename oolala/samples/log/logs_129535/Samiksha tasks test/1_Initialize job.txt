@@ -1,0 +1,77 @@
+2026-07-31T09:40:43.4331830Z ##[section]Starting: Initialize job
+2026-07-31T09:40:43.4337271Z Agent name: 'Azure Pipelines 2'
+2026-07-31T09:40:43.4338054Z Agent machine name: 'runnervm4s271'
+2026-07-31T09:40:43.4338407Z Current agent version: '5.276.0'
+2026-07-31T09:40:43.4366292Z ##[group]Runner Image Provisioner
+2026-07-31T09:40:43.4366769Z Hosted Compute Agent
+2026-07-31T09:40:43.4367110Z Version: 20260707.563
+2026-07-31T09:40:43.4367506Z Commit: 02667638d2b423fbc733a8e32a88b44996a3ba6e
+2026-07-31T09:40:43.4367958Z Build Date: 2026-07-07T19:33:50Z
+2026-07-31T09:40:43.4368711Z Worker ID: {4dfd8c0b-2ee1-427d-a426-66dca80bf5df}
+2026-07-31T09:40:43.4369119Z Azure Region: eastasia
+2026-07-31T09:40:43.4369451Z ##[endgroup]
+2026-07-31T09:40:43.4369791Z ##[group]_internal_runner_telemetry
+2026-07-31T09:40:43.4370228Z ProcessLifetimeId: 6508fc9f-94d2-46f0-b5a1-3def736f7b14
+2026-07-31T09:40:43.4370640Z Azure Region: eastasia
+2026-07-31T09:40:43.4370960Z ##[endgroup]
+2026-07-31T09:40:43.4371355Z ##[group]Operating System
+2026-07-31T09:40:43.4371727Z Microsoft Windows Server 2025
+2026-07-31T09:40:43.4372057Z 10.0.26100
+2026-07-31T09:40:43.4372354Z Datacenter
+2026-07-31T09:40:43.4372646Z ##[endgroup]
+2026-07-31T09:40:43.4372952Z ##[group]Runner Image
+2026-07-31T09:40:43.4373293Z Image: windows-2025
+2026-07-31T09:40:43.4373635Z Version: 20260719.202.1
+2026-07-31T09:40:43.4374151Z Included Software: https://github.com/actions/runner-images/blob/win25/20260719.202/images/windows/Windows2025-Readme.md
+2026-07-31T09:40:43.4374827Z Image Release: https://github.com/actions/runner-images/releases/tag/win25%2F20260719.202
+2026-07-31T09:40:43.4375282Z ##[endgroup]
+2026-07-31T09:40:43.4379958Z Current image version: '20260719.202.1'
+2026-07-31T09:40:43.4970784Z Agent running as: 'VssAdministrator'
+2026-07-31T09:40:43.5025751Z Prepare build directory.
+2026-07-31T09:40:43.5254137Z Set build variables.
+2026-07-31T09:40:43.5271384Z Download all required tasks.
+2026-07-31T09:40:43.5350882Z Downloading task: nuget-security-analysis (0.2.218)
+2026-07-31T09:40:44.1856564Z Downloading task: 1ESHostedPoolValidation (1.0.31827999)
+2026-07-31T09:40:56.2527230Z Downloading task: MicrosoftSecurityDevOps (1.18.2)
+2026-07-31T09:40:57.1724089Z Downloading task: SqlAzureDacpacDeployment (1.276.3)
+2026-07-31T09:40:58.8435527Z Downloading task: AzureKeyVault (2.276.1)
+2026-07-31T09:41:05.1722753Z Downloading task: ComponentGovernanceComponentDetection (0.2620724.1)
+2026-07-31T09:41:06.5065996Z Checking job knob settings.
+2026-07-31T09:41:06.5068969Z    Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+2026-07-31T09:41:06.5069194Z    Knob: AgentToolsDirectory = C:\hostedtoolcache\windows Source: ${AGENT_TOOLSDIRECTORY} 
+2026-07-31T09:41:06.5070303Z    Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+2026-07-31T09:41:06.5071117Z    Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+2026-07-31T09:41:06.5072039Z    Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+2026-07-31T09:41:06.5072480Z    Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+2026-07-31T09:41:06.5073731Z    Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+2026-07-31T09:41:06.5074093Z    Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+2026-07-31T09:41:06.5074341Z    Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+2026-07-31T09:41:06.5074567Z    Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+2026-07-31T09:41:06.5074849Z    Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+2026-07-31T09:41:06.5075097Z    Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+2026-07-31T09:41:06.5077250Z    Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+2026-07-31T09:41:06.5078635Z    Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+2026-07-31T09:41:06.5079034Z    Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+2026-07-31T09:41:06.5079257Z    Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+2026-07-31T09:41:06.5079409Z    Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+2026-07-31T09:41:06.5079728Z    Knob: CheckForTaskDeprecation = true Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+2026-07-31T09:41:06.5080085Z    Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+2026-07-31T09:41:06.5080369Z    Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+2026-07-31T09:41:06.5080630Z    Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+2026-07-31T09:41:06.5080908Z    Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+2026-07-31T09:41:06.5081257Z    Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+2026-07-31T09:41:06.5081506Z    Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+2026-07-31T09:41:06.5081802Z    Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+2026-07-31T09:41:06.5082172Z    Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+2026-07-31T09:41:06.5082843Z    Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+2026-07-31T09:41:06.5083200Z    Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+2026-07-31T09:41:06.5083622Z    Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+2026-07-31T09:41:06.5083890Z    Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+2026-07-31T09:41:06.5084227Z    Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+2026-07-31T09:41:06.5084448Z    Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+2026-07-31T09:41:06.5084712Z    Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+2026-07-31T09:41:06.5084993Z    Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+2026-07-31T09:41:06.5085266Z    Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+2026-07-31T09:41:06.5085395Z Finished checking job knob settings.
+2026-07-31T09:41:06.5523848Z Start tracking orphan processes.
+2026-07-31T09:41:06.5568490Z ##[section]Finishing: Initialize job

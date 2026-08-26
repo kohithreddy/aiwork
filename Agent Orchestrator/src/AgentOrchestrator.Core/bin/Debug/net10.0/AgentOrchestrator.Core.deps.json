@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "AgentOrchestrator.Core/1.0.0": {
+        "dependencies": {
+          "AgentOrchestrator.Contracts": "1.0.0"
+        },
+        "runtime": {
+          "AgentOrchestrator.Core.dll": {}
+        }
+      },
+      "AgentOrchestrator.Contracts/1.0.0": {
+        "runtime": {
+          "AgentOrchestrator.Contracts.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "AgentOrchestrator.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "AgentOrchestrator.Contracts/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
